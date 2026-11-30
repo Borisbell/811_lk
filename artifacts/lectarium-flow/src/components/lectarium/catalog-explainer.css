@@ -119,7 +119,7 @@
 .lr-catalog-shell .lr-catalog-hero--stage[data-variant='3'] h1 { align-items: flex-start; font-size: 71.3px; line-height: 71.3px; text-align: left; }
 .lr-catalog-hero--stage[data-variant='3'] .lr-page-title::before { display: none; }
 .lr-catalog-hero--stage[data-variant='3'] .lr-catalog-explainer { position: absolute; left: 46.25%; top: 15px; width: 51%; height: 341px; margin: 0; border-radius: 22px; }
-.lr-catalog-hero--stage[data-variant='3'] .lr-catalog-explainer-veil { background: rgb(15 10 31 / .5); }
+.lr-catalog-hero--stage[data-variant='3'] .lr-catalog-explainer-veil { background: rgb(15 10 31 / .3); }
 .lr-catalog-hero--stage[data-variant='3'] .lr-catalog-explainer-play { width: 66.462px; height: 66.462px; border-width: 2px; }
 .lr-catalog-hero--stage[data-variant='3'] .lr-catalog-explainer-play img { transform: scale(.6923); }
 .lr-catalog-hero--stage[data-variant='3'] .lr-catalog-explainer-action { padding-top: 38px; gap: 4.846px; font-size: 13.846px; line-height: 16.615px; }
