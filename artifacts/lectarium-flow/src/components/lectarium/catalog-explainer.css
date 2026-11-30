@@ -39,6 +39,8 @@
   cursor: pointer;
 }
 .lr-catalog-explainer-poster { display: block; width: 100%; height: 100%; object-fit: cover; }
+.lr-catalog-hero--stage[data-variant='1'] .lr-catalog-explainer { aspect-ratio: 1508 / 534; }
+@media (max-width: 640px) { .lr-catalog-hero--stage[data-variant='1'] .lr-catalog-explainer-play { width: 64px; height: 64px; } }
 .lr-catalog-explainer-veil {
   position: absolute;
   inset: 0;

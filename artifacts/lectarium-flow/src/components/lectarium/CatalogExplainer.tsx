@@ -24,9 +24,9 @@ export function CatalogExplainer({ variant = 1 }: { variant?: number }) {
     <button type="button" className="lr-catalog-explainer" aria-haspopup="dialog"
       aria-label="Узнай как — посмотреть видео о подготовке" onClick={() => setOpen(true)}
       data-testid="button-catalog-play">
-      {variant === 1 ? <img className="lr-catalog-explainer-poster" src={`${assets}explainer-preview.png`} alt="" decoding="async" />
+      {variant === 1 ? <img className="lr-catalog-explainer-poster" src={`${assets}placeholder.png`} alt="" decoding="async" />
         : <video ref={preview} className="lr-catalog-explainer-poster" src={videoSrc} autoPlay muted loop playsInline aria-hidden="true" tabIndex={-1} />}
-      <span className="lr-catalog-explainer-veil" aria-hidden="true" />
+      {variant !== 1 && <span className="lr-catalog-explainer-veil" aria-hidden="true" />}
       <span className="lr-catalog-explainer-action">
         <span className="lr-catalog-explainer-play" aria-hidden="true"><img src={`${assets}play.svg`} alt="" width={72} height={72} /></span>
         <span>Узнай как</span>
