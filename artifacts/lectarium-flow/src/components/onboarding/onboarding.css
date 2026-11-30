@@ -1,0 +1,62 @@
+/* Onboarding overlay. Everything is scoped under .lr-ob-portal; no global video styles. */
+.lr-ob-portal { --lr-ob-ink: #221848; }
+.lr-ob-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; margin: -1px; }
+
+/* ---------- Film ---------- */
+.lr-ob-backdrop { position: fixed; inset: 0; z-index: 80; background: rgb(18 12 44 / .84); animation: lr-imp-fade .24s ease-out; }
+.lr-ob-film { position: fixed; z-index: 81; outline: none; display: flex; flex-direction: column; }
+.lr-ob-frame { position: relative; overflow: hidden; background: var(--lr-ob-ink); }
+.lr-ob-video { position: absolute; inset: 0; display: block; width: 100%; height: 100%; object-fit: contain; background: #0b0a12; }
+
+.lr-ob-portal.is-desktop .lr-ob-film {
+  left: 50%; top: 50%; transform: translate(-50%, -50%);
+  width: min(1120px, calc(100vw - 64px), calc((100dvh - 136px) * 16 / 9));
+  gap: var(--imp-s-16, 16px); animation: lr-ob-rise .32s cubic-bezier(.2,.9,.2,1);
+}
+.lr-ob-portal.is-desktop .lr-ob-frame { aspect-ratio: 16 / 9; width: 100%; border-radius: var(--imp-radius-panel, 32px); box-shadow: 0 32px 120px rgb(8 4 30 / .55); }
+.lr-ob-controls { display: flex; align-items: center; gap: var(--imp-s-16, 16px); }
+.lr-ob-progress { flex: 1; height: 4px; border-radius: 4px; background: rgb(255 255 255 / .18); overflow: hidden; }
+.lr-ob-progress > span, .lr-ob-strip > span { display: block; height: 100%; background: #fff; transform-origin: left center; }
+
+/* Mobile stories: full-screen 9:16 frame, strips + controls on top. */
+.lr-ob-portal.is-mobile .lr-ob-backdrop { background: var(--lr-ob-ink); }
+.lr-ob-portal.is-mobile .lr-ob-film { inset: 0; align-items: center; justify-content: center; background: var(--lr-ob-ink); animation: lr-imp-fade .2s ease-out; }
+.lr-ob-portal.is-mobile .lr-ob-frame { width: min(100vw, calc(100dvh * 9 / 16)); height: min(100dvh, calc(100vw * 16 / 9)); }
+.lr-ob-strips {
+  position: absolute; z-index: 3; top: max(10px, env(safe-area-inset-top)); left: 50%; transform: translateX(-50%);
+  width: calc(min(100vw, 100dvh * 9 / 16) - 24px); display: grid; grid-template-columns: 1fr; gap: 4px; pointer-events: none;
+}
+.lr-ob-strip { height: 3px; border-radius: 3px; background: rgb(255 255 255 / .32); overflow: hidden; }
+.lr-ob-portal.is-mobile .lr-ob-controls {
+  position: absolute; z-index: 3; top: calc(max(10px, env(safe-area-inset-top)) + 14px); left: 50%; transform: translateX(-50%);
+  width: calc(min(100vw, 100dvh * 9 / 16) - 24px); justify-content: space-between;
+}
+/* ---------- Trainers highlight ---------- */
+.lr-ob-spot-overlay { position: fixed; inset: 0; z-index: 80; animation: lr-imp-fade .24s ease-out; }
+.lr-ob-spot {
+  position: fixed; border-radius: 16px; pointer-events: none;
+  box-shadow: 0 0 0 3px var(--p-white, #fff), 0 0 0 9999px rgb(18 12 44 / .72);
+  transition: top .2s ease, left .2s ease, width .2s ease, height .2s ease;
+}
+.lr-ob-tip {
+  position: fixed; z-index: 81; outline: none; box-sizing: border-box;
+  padding: var(--imp-s-24, 24px); border-radius: var(--imp-radius-card, 24px);
+  background: linear-gradient(var(--background-modal), var(--background-modal)), var(--background-primary);
+  color: var(--content-primary); box-shadow: 0 24px 80px rgb(8 4 30 / .4);
+  animation: lr-ob-tip-in .28s cubic-bezier(.2,.9,.2,1);
+}
+.lr-ob-tip::before {
+  content: ''; position: absolute; top: -8px; left: var(--lr-ob-arrow-x, 50%); width: 16px; height: 16px; margin-left: -8px;
+  background: var(--background-modal); border-radius: 3px; transform: rotate(45deg);
+}
+.lr-ob-tip-kicker { display: block; font: var(--imp-font-caption); color: var(--button-tertiary-content); margin-bottom: var(--imp-s-8, 8px); }
+.lr-ob-tip-title { margin: 0; font: var(--imp-font-heading); color: var(--content-primary); }
+.lr-ob-tip-actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--imp-s-8, 8px); margin-top: var(--imp-s-20, 20px); }
+
+@keyframes lr-ob-rise { from { opacity: 0; transform: translate(-50%, -47%) scale(.98); } }
+@keyframes lr-ob-tip-in { from { opacity: 0; transform: translateY(-6px); } }
+
+@media (prefers-reduced-motion: reduce) {
+  .lr-ob-film, .lr-ob-tip, .lr-ob-backdrop, .lr-ob-spot-overlay { animation: none; }
+  .lr-ob-spot { transition: none; }
+}

@@ -1,0 +1,32 @@
+/* The kit uses Tailwind spacing utilities rather than exporting spacing tokens.
+   These course-only aliases share Tailwind's --spacing unit (4px at the default
+   root size); they are not additional tokens from the Oceanic archive. */
+.cd-page {
+  --cd-space-2: calc(var(--spacing) * .5);
+  --cd-space-4: var(--spacing);
+  --cd-space-8: calc(var(--spacing) * 2);
+  --cd-space-12: calc(var(--spacing) * 3);
+  --cd-space-16: calc(var(--spacing) * 4);
+  --cd-space-20: calc(var(--spacing) * 5);
+  --cd-space-24: calc(var(--spacing) * 6);
+  --cd-space-32: calc(var(--spacing) * 8);
+  --cd-space-40: calc(var(--spacing) * 10);
+  --cd-space-48: calc(var(--spacing) * 12);
+  --cd-space-56: calc(var(--spacing) * 14);
+  --cd-space-64: calc(var(--spacing) * 16);
+  --cd-space-80: calc(var(--spacing) * 20);
+  --cd-space-96: calc(var(--spacing) * 24);
+  --cd-gutter: var(--cd-space-24);
+  --cd-card-padding: var(--cd-space-24);
+  --cd-hero-padding: var(--cd-space-64);
+  --cd-title-gap: var(--cd-space-24);
+  --cd-section-space: var(--cd-space-64);
+}
+
+@media (max-width: 640px) {
+  .cd-page {
+    --cd-gutter: var(--cd-space-16);
+    --cd-card-padding: var(--cd-space-16);
+    --cd-section-space: var(--cd-space-48);
+  }
+}

@@ -1,0 +1,9 @@
+.lr-training-anchor-shell { position: relative; margin-top: 20px; height: 68px; }
+.lr-training-section-nav { display: flex; gap: 4px; padding: 12px 0; overflow-x: auto; scrollbar-width: none; }
+.lr-training-section-nav::-webkit-scrollbar { display: none; }
+.lr-training-section-nav.is-stuck { position: fixed; top: var(--training-nav-top); left: 0; right: 0; z-index: 30; padding-inline: var(--training-nav-left) var(--training-nav-right); background: color-mix(in srgb, var(--background-primary) 80%, transparent); backdrop-filter: blur(16px); box-shadow: 0 1px 0 var(--divider); }
+.lr-training-section-nav a { display: inline-flex; flex-shrink: 0; align-items: center; justify-content: center; gap: 7px; min-height: 44px; padding: 9px 12px; border: 1px solid transparent; border-radius: 12px; font: var(--imp-font-small); color: var(--content-secondary); text-decoration: none; white-space: nowrap; }
+.lr-training-section-nav a svg { flex-shrink: 0; }
+.lr-training-section-nav a:hover { background: var(--background-surface-secondary); color: var(--content-primary); }
+.lr-training-section-nav a[aria-current='location'] { border-color: var(--content-primary); background: var(--background-surface-secondary); color: var(--content-primary); }
+@media (max-width: 640px) { .lr-training-anchor-shell { margin-top: 12px; } }

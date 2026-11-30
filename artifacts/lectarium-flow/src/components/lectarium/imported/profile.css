@@ -1,0 +1,79 @@
+.lr-imp-profile-footer { display: flex; flex-wrap: wrap; align-items: center; gap: var(--layout-card-gap); }
+.lr-imp-personal-actions { margin-top: var(--imp-s-24); }
+.lr-imp-profile-terms-link { display: inline-flex; align-items: center; min-height: 44px; color: var(--button-tertiary-content); font: var(--imp-font-caption-bold); text-decoration: none; }
+.lr-imp-profile-terms-link:focus-visible { outline: 2px solid var(--button-tertiary-content); outline-offset: 2px; }
+.lr-imp-course-service-note { margin: var(--imp-s-16) 0 0; font: var(--imp-font-caption); color: var(--content-secondary); }
+.lr-imp-purchase-groups { display: grid; gap: var(--imp-s-32); }
+.lr-imp-purchase-groups > section { min-width: 0; }
+.lr-imp-purchase-groups .lr-imp-card-heading { margin-bottom: var(--imp-s-24); }
+.lr-imp-purchase-table { width: 100%; table-layout: fixed; border-collapse: collapse; text-align: left; }
+.lr-imp-purchase-name-col { width: 34%; }
+.lr-imp-purchase-access-col { width: 22%; }
+.lr-imp-purchase-payment-col { width: 18%; }
+.lr-imp-purchase-action-col { width: 26%; }
+.lr-imp-purchase-table :is(th, td) { padding: var(--imp-s-20) var(--imp-s-8); vertical-align: top; overflow-wrap: anywhere; border-bottom: 1px solid var(--divider); font: var(--imp-font-small-bold); color: var(--content-primary); }
+.lr-imp-purchase-table tr > :first-child { padding-left: 0; }
+.lr-imp-purchase-table tr > :last-child { padding-right: 0; }
+.lr-imp-purchase-table tbody tr:last-child > :is(th, td) { border-bottom: 0; }
+.lr-imp-purchase-table thead th { padding-top: 0; padding-bottom: var(--imp-s-12); font: var(--imp-font-small); color: var(--content-secondary); }
+.lr-imp-purchase-name { display: block; font: var(--imp-font-body-bold); }
+.lr-imp-purchase-note { display: block; margin-top: var(--imp-s-8); font: var(--imp-font-caption); color: var(--content-secondary); }
+.lr-imp-purchase-info-action { margin-top: var(--imp-s-8); }
+.lr-imp-purchase-info-action .lr-imp-action > button { padding-left: 0; padding-right: 0; }
+.lr-imp-purchase-value { display: block; }
+.lr-imp-purchase-secondary { display: block; margin-top: var(--imp-s-8); font: var(--imp-font-small); color: var(--content-secondary); }
+.lr-imp-purchase-table-action { text-align: left; }
+.lr-imp-purchase-renewal-action { margin-top: var(--imp-s-12); }
+.lr-imp-purchase-renewal-action > .lr-imp-action { max-width: 100%; }
+@media (max-width: 1100px) {
+  .lr-imp-purchase-table, .lr-imp-purchase-table tbody { display: block; }
+  .lr-imp-purchase-table colgroup { display: none; }
+  .lr-imp-purchase-table thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .lr-imp-purchase-table tbody tr { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--imp-s-16); padding: var(--imp-s-20) 0; border-bottom: 1px solid var(--divider); }
+  .lr-imp-purchase-table tbody tr:last-child { border-bottom: 0; }
+  .lr-imp-purchase-table tbody :is(th, td) { display: block; padding: 0; border: 0; min-width: 0; }
+  .lr-imp-purchase-table tbody th, .lr-imp-purchase-table-action { grid-column: 1 / -1; text-align: left; }
+  .lr-imp-purchase-table td[data-label]::before { content: attr(data-label); display: block; margin-bottom: var(--imp-s-4); font: var(--imp-font-small); color: var(--content-secondary); }
+}
+/* Profile on the shared night theme (same tokens/rhythm as catalog, My Learning, Olympiads).
+   Scoped to .lr-imp-profile-night / .lr-imp-portal-night only. */
+.lr-imp-profile-page { padding: 0 0 calc(var(--spacing) * 18); gap: var(--layout-card-gap); }
+.lr .lr-imported.lr-imp-profile .lr-imp-h1 { font: var(--imp-font-oceanic-h2); margin-bottom: var(--imp-s-12); }
+.lr .lr-imported.lr-imp-profile .lr-imp-h2 { font: var(--imp-font-oceanic-h4); }
+.lr-imp-profile-night .lr-imp-profile-panel .lr-imp-h2 { margin-bottom: var(--layout-card-gap); }
+.lr-imp-profile-night .lr-imp-profile-surface { padding: var(--imp-card-padding); border-radius: var(--imp-radius-panel); color: var(--content-primary); }
+.lr-imp-profile-night .lr-imp-personal-data { grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: var(--layout-card-gap); row-gap: var(--imp-s-20); }
+.lr-imp-profile-night .lr-imp-personal-data dt { font: var(--imp-font-small-bold); color: var(--content-secondary); }
+.lr-imp-profile-night .lr-imp-icon-button { color: var(--content-secondary); border-radius: 6px; }
+/* Purchased CourseCards keep the catalog's own card look; only spacing is aligned. */
+.lr-imp-profile-night .lr-imp-real-purchases { gap: var(--layout-card-gap); margin-bottom: var(--layout-card-gap); }
+.lr-imp-profile-night .lr-imp-real-purchases .lr-recommend-card { --background-surface: var(--background-surface-secondary); color: var(--content-primary); }
+.lr-imp-profile-night .lr-imp-purchases-empty { flex-direction: column; align-items: flex-start; justify-content: flex-start; gap: var(--imp-s-16); padding: 0; margin-bottom: 0; border-radius: var(--imp-radius-card); color: var(--content-primary); }
+.lr-imp-profile-night .lr-imp-purchases-demo { padding-top: 0; border-top: 0; }
+.lr-imp-billing-examples { display: grid; gap: var(--imp-s-8); margin-top: var(--layout-card-gap); }
+.lr-imp-profile-night .lr-imp-purchases-summary strong { font: var(--imp-font-heading-s); }
+.lr-imp-profile-chevron { flex-shrink: 0; color: var(--content-secondary); transition: transform .2s; }
+.lr-imp-purchases-demo.is-open .lr-imp-profile-chevron { transform: rotate(180deg); }
+.lr-imp-profile-night .lr-imp-demo-badge { background: var(--background-surface-secondary); color: var(--content-primary); }
+.lr-imp-profile-night .lr-imp-purchase-row { color: var(--content-primary); }
+.lr-imp-profile-night .lr-imp-purchase-row.is-old { color: var(--content-secondary); }
+.lr-imp-profile-night .lr-imp-action > button svg { flex-shrink: 0; }
+
+/* Dialogs: night modal surface instead of the light portal rebinding. */
+.lr-imp-portal-night .lr-imp-dialog { box-shadow: 0 24px 100px color-mix(in srgb, var(--p-space-cadet) 60%, transparent); border: 1px solid var(--divider); }
+.lr-imp-portal-night .lr-imp-modal-close { color: var(--content-primary); }
+.lr-imp-portal-night .lr-imp-bank-card { color: var(--content-primary); background: var(--background-surface-secondary); }
+.lr-imp-portal-night .lr-imp-bank-card > img { border-radius: 4px; background: var(--p-white); padding: 2px 4px; box-sizing: content-box; }
+.lr-imp-portal-night .lr-imp-icon-button { color: var(--content-secondary); }
+
+@media (max-width: 900px) {
+  .lr-imp-profile-night .lr-imp-personal-data { grid-template-columns: 1fr 1fr; }
+  .lr-imp-profile-night .lr-imp-personal-data .lr-imp-empty-cell { display: none; }
+}
+@media (max-width: 600px) {
+  .lr-imp-profile-page { padding-bottom: var(--imp-s-40); }
+  .lr-imp-profile-night .lr-imp-profile-surface { padding: var(--imp-s-20) var(--imp-s-16); border-radius: var(--imp-radius-panel); }
+  .lr-imp-profile-night .lr-imp-personal-data { grid-template-columns: 1fr; }
+  .lr-imp-profile-night .lr-imp-purchases-summary { align-items: flex-start; }
+  .lr-imp-profile-night .lr-imp-real-purchase, .lr-imp-profile-night .lr-imp-real-purchase > * { min-width: 0; max-width: 100%; }
+}

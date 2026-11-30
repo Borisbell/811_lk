@@ -1,0 +1,32 @@
+/* Tariff comparison — new ct- namespace, no .cd-plan interference. */
+.ct-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); align-items: stretch; column-gap: var(--cd-space-16); }
+.cd-page .ct-card { --ct-surface: var(--p-white); --ct-border-width: 1px; position: relative; display: flex; flex-direction: column; min-width: 0; background: var(--ct-surface); color: var(--p-space-cadet); border: var(--ct-border-width) solid color-mix(in srgb, var(--p-space-cadet) 12%, transparent); border-radius: var(--cd-radius-card); padding: 0 0 var(--cd-card-padding); box-sizing: border-box; overflow: visible; }
+/* Fill behind the rounded header too, so antialiasing cannot reveal a white seam. */
+.cd-page .ct-card-pro { --ct-border-width: 2px; border-color: var(--cd-vivid); background-image: linear-gradient(var(--cd-vivid), var(--cd-vivid)); background-size: 100% var(--cd-space-32); background-repeat: no-repeat; }
+
+.ct-head { display: grid; align-content: start; gap: var(--cd-space-8); padding: var(--cd-card-padding); margin-bottom: var(--cd-space-8); border-radius: calc(var(--cd-radius-card) - var(--ct-border-width)) calc(var(--cd-radius-card) - var(--ct-border-width)) 0 0; background: var(--cd-lav); }
+.ct-card-pro .ct-head { background: var(--cd-vivid); color: var(--p-white); }
+.ct-badge { position: absolute; right: var(--cd-space-16); top: calc(-1 * var(--cd-space-12)); background: var(--cd-lime); color: var(--p-space-cadet); }
+.cd-page .ct-name { margin: 0; font: var(--cd-font-oceanic-h4); font-family: var(--design-oceanic-family), sans-serif !important; letter-spacing: var(--design-oceanic-letter-spacing); text-transform: none; color: inherit; }
+.ct-caption { margin: 0; font: var(--cd-font-small); opacity: .82; min-height: calc(2 * var(--body-small-regular-line-height)); }
+.ct-price { display: block; margin-top: var(--cd-space-8); font: var(--cd-font-oceanic-h2); letter-spacing: var(--design-oceanic-letter-spacing); }
+.ct-price-period { font: var(--cd-font-small-bold); font-size: 20px; letter-spacing: normal; white-space: nowrap; }
+.ct-renewal { margin: 0; font: var(--cd-font-caption); opacity: .65; }
+
+.ct-inheritance { display: flex; align-items: center; gap: var(--cd-space-8); margin: var(--cd-space-8) var(--cd-card-padding); padding: 0; background: transparent; font: var(--cd-font-body-bold); }
+.ct-detail a { color: inherit; text-decoration: underline; text-underline-offset: 3px; }
+.ct-row.is-guarantee { padding: var(--cd-space-12); border-radius: var(--layout-radius-inset); background: color-mix(in srgb, var(--cd-lav) 55%, var(--p-white)); }
+.ct-benefits { list-style: none; margin: 0; padding: 0; }
+.ct-row { display: grid; grid-template-columns: 24px minmax(0, 1fr); gap: var(--cd-space-8); align-items: start; margin: 0 var(--cd-card-padding); padding: var(--cd-space-8) 0; }
+.ct-icon { display: block; width: 24px; height: 25px; object-fit: contain; }
+.ct-text { display: grid; gap: var(--cd-space-2); min-width: 0; }
+.ct-label { font: var(--cd-font-small-bold); }
+.ct-detail { font: var(--cd-font-caption); color: color-mix(in srgb, var(--p-space-cadet) 70%, var(--p-white)); }
+.ct-action { align-self: end; padding-top: var(--cd-space-8); }
+
+/* Cards retain their own content height when stacked. */
+@media (max-width: 900px) {
+  .ct-grid { grid-template-columns: 1fr; grid-template-rows: none; row-gap: var(--cd-space-24); }
+  .ct-caption { min-height: 0; }
+  .ct-action { align-self: stretch; }
+}

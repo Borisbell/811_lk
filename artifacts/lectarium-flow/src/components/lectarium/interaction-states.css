@@ -1,0 +1,77 @@
+/* The installed kit defines pressed opacity (80%), but no separate web hover
+   palette. Share web-only feedback without replacing kit colors or geometry. */
+@media (hover: hover) and (pointer: fine) {
+  .lr-imp-portfolio-summary:hover {
+    background: color-mix(in srgb, var(--background-surface-secondary) 92%, var(--content-primary) 8%);
+  }
+
+  :is(.lr-imp-action, .cd-action) > button:where(:not(:disabled):not([aria-disabled="true"]):not([data-disabled])):hover:not(:active),
+  :is(
+    .lr-button, .cd-btn-violet, .lr-utility, .lr-catalog-version-switch,
+    .lr-catalog-toolbar-group > button, .lr-catalog-tool, .lr-catalog-clear,
+    .lr-exam-option, .lr-grade-link, .lr-subject-pill, .lr-stats-tab,
+    .lr-topic button, .lr-tabs button, .lr-nav-tabs a,
+    .cd-acc summary, .cd-stats-help summary, .lr-imp-quiz-answer,
+    .lr-imp-filters button[data-active], .lr-imp-chip-group > button, .lr-imp-variant-open button,
+    .lr [role="checkbox"], .lr-imported [role="checkbox"],
+    .lr-imp-view-switch button, .lr-top-nav-item[aria-current],
+    .lr-imp-section-nav > button[data-active="true"]
+  ):where(:not(:disabled):not([aria-disabled="true"]):not([data-disabled])):hover:not(:active) {
+    opacity: .88;
+  }
+
+  :is(.lr .lr-top-nav-item, .lr-imported .lr-imp-section-nav > button, .lr .lr-nav):where(:not(:disabled):not([aria-disabled="true"]):not([data-disabled]):not([aria-current]):not([data-active="true"]):not(.active):not([data-state="open"])):hover {
+    background: var(--background-surface-secondary);
+    color: var(--content-primary);
+  }
+
+  :is(.lr .lr-catalog-card-link, .lr-imp-game-card):where(
+    :not(:disabled):not([aria-disabled="true"]):not([data-disabled])
+  ):hover {
+    background: color-mix(in srgb, var(--background-surface) 92%, var(--content-primary) 8%);
+  }
+
+  /* Surface supplies its base background inline; the local variable keeps the
+     same card-hover palette without !important or overriding kit button colors. */
+  .lr-imp-olympiad-card:has(.lr-imp-olympiad-cta > button:enabled):hover {
+    --olympiad-card-background: color-mix(in srgb, var(--background-surface) 92%, var(--content-primary) 8%);
+  }
+
+  /* Opacity alone is barely visible on a small translucent secondary control. */
+  .lr-imp-variant-open button:where(:not(:disabled):not([aria-disabled="true"]):not([data-disabled])):hover:not(:active) {
+    background: color-mix(in srgb, var(--button-secondary-background) 92%, var(--button-secondary-content) 8%);
+  }
+
+  .lr-imp-action-tertiary > button:where(:not(:disabled):not([aria-disabled="true"]):not([data-disabled])):hover:not(:active),
+  :is(.lr-inline-link, .lr-page-navigation-link):where(:not(:disabled):not([aria-disabled="true"]):not([data-disabled])):hover {
+    opacity: 1;
+    color: var(--button-tertiary-content);
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
+
+  .lr-imp-profile-terms-link:where(:not([aria-disabled="true"])):hover {
+    opacity: 1;
+    color: var(--button-tertiary-content);
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
+
+  :is(.lr-imp-icon-button, .lr-imp-modal-close, .lr-ege-info, .lr-imp-profile-night .lr-imp-icon-button, .lr-imp-portal-night .lr-imp-icon-button):where(
+    :not(:disabled):not([aria-disabled="true"]):not([data-disabled])
+  ):hover {
+    opacity: .88;
+    color: var(--content-primary);
+  }
+}
+
+/* Dialogs can be portals, not descendants of the page root. */
+@media (prefers-reduced-motion: reduce) {
+  .lr, .lr *, .lr *::before, .lr *::after,
+  .lr-imported, .lr-imported *, .lr-imported *::before, .lr-imported *::after {
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0s !important;
+    scroll-behavior: auto !important;
+  }
+}

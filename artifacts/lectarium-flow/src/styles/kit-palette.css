@@ -1,0 +1,84 @@
+/*
+ * Lectarium palette adaptation of @uchi/ui-kit primitives.
+ * Source: design-tokens_1793278582662.zip, Platform.Desktop/Mobile.tokens.json.
+ * Exception: Space Cadet is the user-selected #211849, not an archive color.
+ *
+ * Match color families AND perceptual proximity, not token names alone.
+ * Base colors map to archive base colors, never to their hover/active variants.
+ * Keep the kit's semantic aliases, theme rules, and alpha percentages intact.
+ * Do not replace translucent kit primitives with opaque archive tint swatches.
+ */
+:root {
+  /* Space Cadet #2F2F45 → user-selected base dark; keep kit semantic aliases. */
+  --p-space-cadet: #211849;
+  --p-space-cadet-80: color-mix(in srgb, var(--p-space-cadet) 80%, transparent);
+  --p-space-cadet-65: color-mix(in srgb, var(--p-space-cadet) 65%, transparent);
+  --p-space-cadet-60: color-mix(in srgb, var(--p-space-cadet) 60%, transparent);
+  --p-space-cadet-40: color-mix(in srgb, var(--p-space-cadet) 40%, transparent);
+  --p-space-cadet-25: color-mix(in srgb, var(--p-space-cadet) 25%, transparent);
+  --p-space-cadet-20: color-mix(in srgb, var(--p-space-cadet) 20%, transparent);
+  --p-space-cadet-9: color-mix(in srgb, var(--p-space-cadet) 9%, transparent);
+
+  /* Bright Pink #FF6170 → Main.Red.red_100 */
+  --p-bright-pink: #fe5c57;
+  --p-bright-pink-80: color-mix(in srgb, var(--p-bright-pink) 80%, transparent);
+  --p-bright-pink-60: color-mix(in srgb, var(--p-bright-pink) 60%, transparent);
+  --p-bright-pink-40: color-mix(in srgb, var(--p-bright-pink) 40%, transparent);
+  --p-bright-pink-20: color-mix(in srgb, var(--p-bright-pink) 20%, transparent);
+  --p-bright-pink-10: color-mix(in srgb, var(--p-bright-pink) 10%, transparent);
+
+  /* Celestial Blue #0D99F6 → Main.Blue.blue_100 */
+  --p-celestial-blue: #5cb6ff;
+  --p-celestial-blue-80: color-mix(in srgb, var(--p-celestial-blue) 80%, transparent);
+  --p-celestial-blue-60: color-mix(in srgb, var(--p-celestial-blue) 60%, transparent);
+  --p-celestial-blue-40: color-mix(in srgb, var(--p-celestial-blue) 40%, transparent);
+  --p-celestial-blue-20: color-mix(in srgb, var(--p-celestial-blue) 20%, transparent);
+  --p-celestial-blue-10: color-mix(in srgb, var(--p-celestial-blue) 10%, transparent);
+
+  /* Chili Red #EA3117 → Main.Red.red_100 */
+  --p-chili-red: #fe5c57;
+  --p-chili-red-80: color-mix(in srgb, var(--p-chili-red) 80%, transparent);
+  --p-chili-red-60: color-mix(in srgb, var(--p-chili-red) 60%, transparent);
+  --p-chili-red-40: color-mix(in srgb, var(--p-chili-red) 40%, transparent);
+  --p-chili-red-20: color-mix(in srgb, var(--p-chili-red) 20%, transparent);
+  --p-chili-red-10: color-mix(in srgb, var(--p-chili-red) 10%, transparent);
+  --p-chili-red-7: color-mix(in srgb, var(--p-chili-red) 7%, transparent);
+
+  /* Majorelle Blue #634AD6 → Main.Violet.violet_100 / Button.button_primary */
+  --p-majorelle-blue: #6656f7;
+  --p-majorelle-blue-80: color-mix(in srgb, var(--p-majorelle-blue) 80%, transparent);
+  --p-majorelle-blue-60: color-mix(in srgb, var(--p-majorelle-blue) 60%, transparent);
+  --p-majorelle-blue-40: color-mix(in srgb, var(--p-majorelle-blue) 40%, transparent);
+  --p-majorelle-blue-20: color-mix(in srgb, var(--p-majorelle-blue) 20%, transparent);
+  --p-majorelle-blue-10: color-mix(in srgb, var(--p-majorelle-blue) 10%, transparent);
+
+  /* Magenta #F550E0 → Main.Rose.rose_100 */
+  --p-magenta: #ff6ed1;
+  --p-magenta-80: color-mix(in srgb, var(--p-magenta) 80%, transparent);
+  --p-magenta-60: color-mix(in srgb, var(--p-magenta) 60%, transparent);
+  --p-magenta-40: color-mix(in srgb, var(--p-magenta) 40%, transparent);
+  --p-magenta-20: color-mix(in srgb, var(--p-magenta) 20%, transparent);
+  --p-magenta-10: color-mix(in srgb, var(--p-magenta) 10%, transparent);
+
+  /* Lemonade #FFCC00 → Main.Yellow.yellow_100 */
+  --p-lemonade: #ffcf24;
+  --p-lemonade-80: color-mix(in srgb, var(--p-lemonade) 80%, transparent);
+  --p-lemonade-60: color-mix(in srgb, var(--p-lemonade) 60%, transparent);
+  --p-lemonade-40: color-mix(in srgb, var(--p-lemonade) 40%, transparent);
+  --p-lemonade-20: color-mix(in srgb, var(--p-lemonade) 20%, transparent);
+  --p-lemonade-10: color-mix(in srgb, var(--p-lemonade) 10%, transparent);
+
+  /* Violet Promo #7B42FF → Main.Violet.violet_100 */
+  --p-violet-promo: #6656f7;
+
+  /* Green Promo #7CE64F → Main.Green.green_100 */
+  --p-green-promo: #bdf829;
+  --p-green-promo-80: color-mix(in srgb, var(--p-green-promo) 80%, transparent);
+  --p-green-promo-60: color-mix(in srgb, var(--p-green-promo) 60%, transparent);
+  --p-green-promo-40: color-mix(in srgb, var(--p-green-promo) 40%, transparent);
+  --p-green-promo-20: color-mix(in srgb, var(--p-green-promo) 20%, transparent);
+  --p-green-promo-10: color-mix(in srgb, var(--p-green-promo) 10%, transparent);
+
+  /* Anti Flash White #F2F3F7 → Background.background_primary */
+  --p-anti-flash-white: #ffffff;
+}

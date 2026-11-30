@@ -1,0 +1,28 @@
+kind = "web"
+previewPath = "/lectarium-flow/"
+title = "Lectarium — путь покупки курса"
+description = "Русскоязычный кликабельный low-fidelity прототип пути школьника от олимпиады до покупки курса Lectarium, перехода на платформу партнёра и возвращения в личный кабинет."
+version = "1.0.0"
+id = "artifacts/lectarium-flow"
+router = "path"
+
+[[services]]
+name = "web"
+paths = [ "/lectarium-flow/" ]
+localPort = 24972
+
+[services.development]
+run = "pnpm --filter @workspace/lectarium-flow run dev"
+
+[services.production]
+build = [ "pnpm", "--filter", "@workspace/lectarium-flow", "run", "build" ]
+serve = "static"
+publicDir = "artifacts/lectarium-flow/dist/public"
+
+[[services.production.rewrites]]
+from = "/*"
+to = "/index.html"
+
+[services.env]
+PORT = "24972"
+BASE_PATH = "/lectarium-flow/"

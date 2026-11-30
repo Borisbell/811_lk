@@ -1,0 +1,38 @@
+/* Oceanic display styles mirrored from the supplied Desktop/Mobile text styles. */
+:root {
+  --layout-content-width: 1200px;
+  --layout-page-gutter: clamp(16px, 3.2vw, 44px);
+  --layout-shell-width: 1440px;
+  --layout-page-top: 24px;
+  /* Shared card-grid spacing, matching the main course catalog at every viewport. */
+  --layout-card-gap: calc(var(--spacing) * 5);
+  --design-oceanic-family: "Oceanic Grotesk Condensed";
+  --design-oceanic-weight: 700;
+  --design-oceanic-letter-spacing: 0px;
+  --design-oceanic-h1-size: 96px;
+  --design-oceanic-h1-line-height: 88px;
+  --design-oceanic-h2-size: 64px;
+  --design-oceanic-h2-line-height: 60px;
+  --design-oceanic-h3-size: 48px;
+  --design-oceanic-h3-line-height: 46px;
+  --design-oceanic-h4-size: 36px;
+  --design-oceanic-h4-line-height: 40px;
+  --design-oceanic-h5-size: 24px;
+  --design-oceanic-h5-line-height: 28px;
+  --design-font-card-title: var(--design-oceanic-weight) var(--design-oceanic-h5-size)/var(--design-oceanic-h5-line-height) var(--design-oceanic-family), sans-serif;
+}
+
+@media (max-width: 640px) {
+  :root {
+    --design-oceanic-h1-size: 56px;
+    --design-oceanic-h1-line-height: 54px;
+    --design-oceanic-h2-size: 40px;
+    --design-oceanic-h2-line-height: 40px;
+    --design-oceanic-h3-size: 32px;
+    --design-oceanic-h3-line-height: 36px;
+    --design-oceanic-h4-size: 24px;
+    --design-oceanic-h4-line-height: 28px;
+    --design-oceanic-h5-size: 18px;
+    --design-oceanic-h5-line-height: 22px;
+  }
+}

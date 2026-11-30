@@ -1,0 +1,34 @@
+.lr-imp-portfolio { display: grid; gap: var(--imp-s-12); }
+.lr-imp-portfolio-icon {
+  display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; width: 48px; height: 48px;
+  border-radius: 14px; background: var(--background-surface-secondary); color: var(--content-secondary);
+}
+.lr-imp-portfolio-icon.is-award { color: var(--button-tertiary-content); }
+.lr-imp-portfolio-icon.is-cert { color: var(--button-tertiary-content); }
+.lr-imp-portfolio-year { border-radius: var(--imp-radius-inset); background: var(--background-surface-secondary); }
+.lr-imp-portfolio-summary {
+  display: flex; align-items: center; justify-content: space-between; gap: var(--imp-s-16);
+  padding: var(--imp-s-20) var(--imp-s-24); border-radius: inherit; cursor: pointer; list-style: none;
+  font: var(--imp-font-body-bold); color: var(--content-primary); transition: background-color .15s;
+}
+.lr-imp-portfolio-summary::-webkit-details-marker { display: none; }
+.lr-imp-portfolio-chevron { flex-shrink: 0; color: var(--content-secondary); transition: transform .2s; }
+.lr-imp-portfolio-year[open] .lr-imp-portfolio-chevron { transform: rotate(180deg); }
+.lr-imp-portfolio-months { display: grid; gap: var(--imp-s-24); padding: 0 var(--imp-s-24) var(--imp-s-24); }
+.lr .lr-imported .lr-imp-portfolio-month-title { margin: 0 0 var(--imp-s-8); font: var(--imp-font-small-bold); font-family: var(--body-small-bold-font-family), sans-serif !important; letter-spacing: 0; color: var(--content-secondary); }
+.lr-imp-portfolio-list { list-style: none; margin: 0; padding: 0; }
+.lr-imp-portfolio-row { display: grid; grid-template-columns: 48px minmax(0, 1fr) auto; align-items: center; gap: var(--imp-s-16); padding: var(--imp-s-12) 0; border-top: 1px solid var(--divider); }
+.lr-imp-portfolio-row:first-child { border-top: 0; }
+.lr-imp-portfolio-info { display: flex; flex-direction: column; gap: var(--imp-s-4); min-width: 0; }
+.lr-imp-portfolio-kind { font: var(--imp-font-caption); color: var(--content-secondary); }
+.lr-imp-portfolio-title { font: var(--imp-font-body-bold); color: var(--content-primary); overflow-wrap: anywhere; }
+@media (max-width: 600px) {
+  .lr-imp-portfolio-summary { padding: var(--imp-s-16); }
+  .lr-imp-portfolio-months { padding: 0 var(--imp-s-16) var(--imp-s-16); }
+  .lr-imp-portfolio-row { grid-template-columns: 48px minmax(0, 1fr); }
+  .lr-imp-portfolio-download { grid-column: 1 / -1; }
+  .lr-imp-portfolio-download, .lr-imp-portfolio-download > button { width: 100%; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .lr-imp-portfolio-summary, .lr-imp-portfolio-chevron { transition: none; }
+}

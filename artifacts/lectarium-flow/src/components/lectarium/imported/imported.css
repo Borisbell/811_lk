@@ -1,0 +1,421 @@
+/* Sections imported from Borisbell/8-11_prot, rebuilt on the Lectarium / @uchi/ui-kit token system.
+   Scoped to .lr-imported (incl. dialog portals). Colors come only from kit semantic tokens or the
+   kit-palette primitives they alias; spacing derives from Tailwind's --spacing unit (the kit has no
+   separate spacing API); headings use the user-approved --design-oceanic-* roles, body text Factor roles. */
+
+.lr-shell-imported .lr-main { overflow: visible; }
+.lr-shell-imported.lr-imp-bg-night .lr-main { padding-top: calc(var(--layout-page-top) * 2); }
+.lr-top-nav-item.has-badge { position: relative; }
+.lr-top-nav-item .lr-imp-nav-badge {
+  position: absolute; right: -7px; top: -1px; padding: calc(var(--spacing) * 1) calc(var(--spacing) * .75); border-radius: 4px;
+  background: var(--badge-info); color: var(--p-white);
+  font: var(--caption-small-bold-font-weight) 10px/.9 var(--caption-small-bold-font-family), sans-serif;
+}
+
+/* ---------- Roles ---------- */
+.lr-imported, .lr-imp-menu {
+  --imp-s-2: calc(var(--spacing) * .5);
+  --imp-s-4: var(--spacing);
+  --imp-s-8: calc(var(--spacing) * 2);
+  --imp-s-12: calc(var(--spacing) * 3);
+  --imp-s-16: calc(var(--spacing) * 4);
+  --imp-s-20: calc(var(--spacing) * 5);
+  --imp-s-24: calc(var(--spacing) * 6);
+  --imp-s-32: calc(var(--spacing) * 8);
+  --imp-s-40: calc(var(--spacing) * 10);
+  --imp-s-48: calc(var(--spacing) * 12);
+  --imp-s-56: calc(var(--spacing) * 14);
+  --imp-s-80: calc(var(--spacing) * 20);
+  --imp-section-gap: var(--imp-s-56);
+  --imp-gutter: var(--imp-s-24);
+  --imp-card-padding: var(--imp-s-24);
+  --imp-panel-padding: var(--imp-s-40);
+  --imp-title-gap: var(--imp-s-32);
+  --imp-radius-card: var(--layout-radius-card);
+  --imp-radius-panel: var(--layout-radius-panel);
+  --imp-radius-inset: var(--layout-radius-inset);
+  --imp-radius-control: 12px;
+  --imp-font-oceanic-h1: var(--design-oceanic-weight) var(--design-oceanic-h1-size)/var(--design-oceanic-h1-line-height) var(--design-oceanic-family), sans-serif;
+  --imp-font-oceanic-h2: var(--design-oceanic-weight) var(--design-oceanic-h2-size)/var(--design-oceanic-h2-line-height) var(--design-oceanic-family), sans-serif;
+  --imp-font-oceanic-h3: var(--design-oceanic-weight) var(--design-oceanic-h3-size)/var(--design-oceanic-h3-line-height) var(--design-oceanic-family), sans-serif;
+  --imp-font-oceanic-h4: var(--design-oceanic-weight) var(--design-oceanic-h4-size)/var(--design-oceanic-h4-line-height) var(--design-oceanic-family), sans-serif;
+  --imp-font-oceanic-h5: var(--design-oceanic-weight) var(--design-oceanic-h5-size)/var(--design-oceanic-h5-line-height) var(--design-oceanic-family), sans-serif;
+  --imp-font-heading-l: var(--h1-bold-font-weight) var(--h1-bold-font-size)/var(--h1-bold-line-height) var(--h1-bold-font-family), sans-serif;
+  --imp-font-heading: var(--h2-bold-font-weight) var(--h2-bold-font-size)/var(--h2-bold-line-height) var(--h2-bold-font-family), sans-serif;
+  --imp-font-heading-s: var(--h3-bold-font-weight) var(--h3-bold-font-size)/var(--h3-bold-line-height) var(--h3-bold-font-family), sans-serif;
+  --imp-font-body: var(--body-regular-font-weight) var(--body-regular-font-size)/var(--body-regular-line-height) var(--body-regular-font-family), sans-serif;
+  --imp-font-body-bold: var(--body-bold-font-weight) var(--body-bold-font-size)/var(--body-bold-line-height) var(--body-bold-font-family), sans-serif;
+  --imp-font-small: var(--body-small-regular-font-weight) var(--body-small-regular-font-size)/var(--body-small-regular-line-height) var(--body-small-regular-font-family), sans-serif;
+  --imp-font-small-bold: var(--body-small-bold-font-weight) var(--body-small-bold-font-size)/var(--body-small-bold-line-height) var(--body-small-bold-font-family), sans-serif;
+  --imp-font-caption: var(--caption-regular-font-weight) var(--caption-regular-font-size)/var(--caption-regular-line-height) var(--caption-regular-font-family), sans-serif;
+  --imp-font-caption-bold: var(--caption-bold-font-weight) var(--caption-bold-font-size)/var(--caption-bold-line-height) var(--caption-bold-font-family), sans-serif;
+  --imp-font-tiny: var(--caption-small-regular-font-weight) var(--caption-small-regular-font-size)/var(--caption-small-regular-line-height) var(--caption-small-regular-font-family), sans-serif;
+  /* Opaque light alias for the reference lavender bands (composed from kit primitives). */
+  --imp-lavender: color-mix(in srgb, var(--p-majorelle-blue) 20%, var(--p-white));
+  --imp-header-h: var(--layout-header-height, 76px); --imp-anchor-h: 68px;
+}
+
+/* Established local light-surface pattern (as .cd-band-pricing): rebind semantic aliases for
+   intentionally light areas inside the dark app instead of toggling .dark globally. */
+.lr-imp-light {
+  --background-primary: var(--p-white);
+  --background-surface: var(--p-white);
+  --background-surface-secondary: var(--p-ultra-violet-8);
+  --background-modal: var(--p-white);
+  --content-primary: var(--p-space-cadet);
+  --content-secondary: var(--p-space-cadet-65);
+  --divider: var(--p-space-cadet-9);
+  --button-secondary-background: var(--p-ultra-violet-8);
+  --button-secondary-content: var(--p-space-cadet);
+  --button-tertiary-content: var(--p-majorelle-blue);
+  --chip-base: var(--p-ultra-violet-8);
+  --chip-active: var(--p-space-cadet);
+  --chip-content-active: var(--p-white);
+  --chip-content-inactive: var(--p-space-cadet);
+  --progress-track: var(--p-space-cadet-20);
+  --input-primary-background: var(--p-ultra-violet-8);
+  --input-primary-content: var(--p-space-cadet);
+  --info-banner-neutral: var(--p-ultra-violet-8);
+  --error-background: var(--p-chili-red-7);
+  /* .lr resolves these from dark tokens; re-derive so inherited muted text keeps contrast. */
+  --lr-ink: var(--content-primary);
+  --lr-muted: var(--content-secondary);
+  --lr-line: var(--divider);
+  --lr-lavender: var(--background-surface-secondary);
+  --lr-paper: var(--background-primary);
+  color: var(--content-primary);
+}
+
+/* ---------- Base ---------- */
+.lr-imported { font: var(--imp-font-body); color: var(--content-primary); font-synthesis: none; }
+.lr-imported *, .lr-imported *::before, .lr-imported *::after { box-sizing: border-box; }
+.lr-imported :is(h1, h2, h3, p, dl, dd) { margin: 0; }
+.lr-imported img { display: block; }
+.lr-imported :is(button, select) { -webkit-tap-highlight-color: transparent; }
+.lr-imported button { cursor: pointer; touch-action: manipulation; }
+.lr-imported a { color: inherit; text-decoration: none; }
+.lr-imported :is(button, a, select, summary, [tabindex]):focus-visible { outline: 3px solid var(--button-tertiary-content); outline-offset: 4px; }
+.lr-imported [hidden] { display: none !important; }
+.lr-imp-sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; }
+.lr-imp-body { font: var(--imp-font-body); }
+.lr-imp-quiet { font: var(--imp-font-small); color: var(--content-secondary); }
+.lr-imp-gap { margin-top: var(--imp-s-12); }
+
+/* Headings: Oceanic roles for page/section/card titles, Factor heading roles for compact cards.
+   The legacy `.lr h3 { font-family: Oceanic !important }` rule forces Oceanic on every h3; the
+   Factor card headings below must out-rank it, hence the single scoped !important. */
+.lr .lr-imported .lr-imp-h1 { font: var(--imp-font-oceanic-h1); letter-spacing: var(--design-oceanic-letter-spacing); color: var(--content-primary); }
+.lr .lr-imported .lr-imp-h2 { font: var(--imp-font-oceanic-h3); letter-spacing: var(--design-oceanic-letter-spacing); color: var(--content-primary); }
+.lr .lr-imported .lr-imp-card-title { font: var(--imp-font-oceanic-h4); letter-spacing: var(--design-oceanic-letter-spacing); }
+/* One display step down on learning and Olympiad pages, keeping heading semantics intact. */
+.lr .lr-imported:is(.lr-imp-training, .lr-imp-olympiads) .lr-imp-h1 { font: var(--imp-font-oceanic-h2); }
+.lr .lr-imported.lr-imp-training .lr-imp-h2 { font: var(--imp-font-oceanic-h3); }
+.lr .lr-imported.lr-imp-olympiads .lr-imp-card-title { font: var(--design-font-card-title); letter-spacing: var(--design-oceanic-letter-spacing); }
+.lr .lr-imported h3.lr-imp-card-heading, .lr .lr-imported .lr-imp-homework-info h3,
+.lr .lr-imported .lr-imp-game-card.is-compare h3 { font: var(--imp-font-heading); font-family: var(--h2-bold-font-family), sans-serif !important; letter-spacing: 0; }
+.lr .lr-imported .lr-imp-textbook-copy h2 { font: var(--imp-font-heading); font-family: var(--h2-bold-font-family), sans-serif !important; letter-spacing: 0; }
+
+/* Page backgrounds (AppShell root) without touching body. */
+.lr.lr-imp-bg-night { background: var(--background-primary); min-height: 100dvh; }
+.lr.lr-imp-bg-lavender { background: color-mix(in srgb, var(--p-majorelle-blue) 20%, var(--p-white)); min-height: 100dvh; }
+.lr-imp-page { width: 100%; max-width: var(--layout-content-width); min-width: 0; margin: 0 auto; }
+
+/* ---------- Kit button adapter (same composition as CourseButton/.cd-action) ---------- */
+.lr-imp-action { display: inline-flex; }
+.lr-imp-action.is-full { display: flex; width: 100%; }
+.lr-imp-action > button { cursor: pointer; white-space: normal; }
+.lr-imp-action.is-full > button { width: 100%; max-width: none; margin: 0; }
+.lr-imp-action-large > button { font: var(--imp-font-small-bold); min-height: 56px; height: auto; }
+.lr-imp-action-medium > button { font: var(--imp-font-caption-bold); min-height: 44px; height: auto; }
+.lr-imp-action-primary > button { background: var(--button-primary-background); color: var(--button-primary-content); }
+.lr-imp-action-brand > button { background: var(--button-brand-background); color: var(--button-brand-content); }
+.lr-imp-action-secondary > button { background: var(--button-secondary-background); color: var(--button-secondary-content); }
+.lr-imp-action-white > button { background: var(--button-white-background); color: var(--button-white-content); }
+.lr-imp-action-tertiary > button { background: transparent; color: var(--button-tertiary-content); }
+.lr-imp-action > button img { width: 24px; height: 24px; }
+
+.lr-imp-icon-button { display: inline-flex; align-items: center; justify-content: center; background: transparent; border: 0; padding: 0; width: 24px; height: 24px; flex-shrink: 0; }
+.lr-imp-icon-button img { width: 24px; height: 24px; }
+
+/* ---------- Kit chips: keep kit geometry, bind colors to semantic chip tokens ---------- */
+.lr-imported button[data-active] { transition: background .15s, color .15s; }
+.lr-imported button[data-active="false"] { background: var(--chip-base); color: var(--chip-content-inactive); }
+.lr-imported button[data-active="true"] { background: var(--chip-active); color: var(--chip-content-active); }
+
+/* ---------- Training ---------- */
+.lr-imp-training-page { padding: 0 0 calc(var(--spacing) * 22); display: flex; flex-direction: column; gap: var(--imp-section-gap); }
+.lr-imp-training-intro { padding: 0; }
+.lr-imp-training { --imp-anchor-h: 0px; }
+.lr-imp-training.is-new .lr-imp-training-intro { margin-bottom: calc(var(--imp-title-gap) - var(--imp-section-gap)); }
+
+.lr-imp-training-panel { padding: var(--imp-panel-padding); border-radius: var(--imp-radius-panel); scroll-margin-top: calc(var(--imp-header-h) + var(--imp-anchor-h) + var(--imp-s-24)); }
+.lr-imp-training-panel .lr-imp-h2 { margin-bottom: var(--layout-card-gap); }
+.lr-imp-exam-heading { display: flex; align-items: center; flex-wrap: wrap; gap: var(--imp-s-12); margin-bottom: var(--layout-card-gap); }
+.lr-imp-training-panel .lr-imp-exam-heading .lr-imp-h2 { margin: 0; text-box: trim-both cap alphabetic; }
+.lr-imp-exam-label { display: block; width: 124px; flex-shrink: 0; }
+.lr-imp-exam-label img { display: block; width: 100%; height: auto; }
+@media (max-width: 600px) {
+  .lr-imp-exam-label { width: 120px; }
+}
+
+.lr-imp-homework-card { padding: var(--imp-card-padding); border: 0; border-radius: var(--imp-radius-panel); width: 536px; max-width: 100%; display: flex; align-items: center; gap: var(--layout-card-gap); }
+.lr-imp-homework-all { display: block; width: fit-content; margin-top: var(--imp-s-8); }
+.lr-imported .lr-imp-homework-all > button { padding-inline: 0; }
+.lr-imp-training.is-new .lr-imp-homework-card { display: grid; grid-template-columns: 96px minmax(0, 1fr); width: min(100%, calc((var(--layout-content-width) - var(--layout-card-gap)) / 2)); column-gap: var(--imp-s-40); }
+.lr-imp-training.is-new .lr-imp-homework-image { width: 96px; height: 96px; }
+.lr-imp-training.is-new .lr-imp-homework-image img { position: static; width: 100%; height: 100%; max-width: 100%; object-fit: contain; }
+.lr-imp-training.is-new .lr-imp-homework-info { display: grid; grid-template-columns: minmax(0, 1fr); align-items: center; row-gap: var(--imp-s-12); }
+.lr-imp-homework-copy { display: flex; flex-direction: column; gap: var(--imp-s-8); min-width: 0; }
+.lr .lr-imp-training.is-new .lr-imp-homework-info h2 { margin: 0; font: var(--imp-font-heading); font-family: var(--h2-bold-font-family), sans-serif !important; letter-spacing: 0; color: var(--content-primary); }
+.lr-imp-homework-actions { display: flex; align-items: center; width: 180px; max-width: 100%; }
+.lr-imp-homework-list-item { margin-top: var(--layout-card-gap); padding: var(--imp-card-padding); }
+.lr-imported .lr-imp-homework-list-item h3 { font: var(--imp-font-heading); }
+.lr-imp-homework-list-item p { margin-top: var(--imp-s-8); color: var(--content-secondary); font: var(--imp-font-small); }
+.lr-imp-homework-image { width: 104px; height: 104px; position: relative; overflow: hidden; flex-shrink: 0; }
+.lr-imp-homework-image img { position: absolute; width: 161.81%; height: 161.81%; max-width: none; left: -31.58%; top: -30.83%; }
+.lr-imp-homework-info { display: flex; flex-direction: column; gap: var(--layout-card-gap); flex: 1; min-width: 0; }
+
+.lr-imp-filters { display: flex; gap: var(--imp-s-12); align-items: center; margin-bottom: var(--layout-card-gap); flex-wrap: wrap; }
+.lr-imported .lr-imp-filters > button[data-imp-tool] {
+  height: 48px; min-width: 150px; justify-content: space-between; gap: var(--imp-s-8); padding: var(--imp-s-8) var(--imp-s-12) var(--imp-s-8) var(--imp-s-16);
+  border-radius: var(--imp-radius-control); font: var(--imp-font-small-bold); background: var(--chip-base); color: var(--chip-content-inactive);
+}
+.lr-imported .lr-imp-filters > button[data-imp-tool][data-state="open"] { background: var(--chip-active); color: var(--chip-content-active); }
+.lr-imp-chip-group { display: inline-flex; gap: var(--imp-s-4); padding: var(--imp-s-4); background: var(--chip-base); border-radius: 14px; }
+.lr-imported .lr-imp-chip-group > button { height: 40px; min-width: 64px; padding: var(--imp-s-8) var(--imp-s-16); border-radius: 10px; font: var(--imp-font-small-bold); }
+.lr-imported .lr-imp-chip-group > button[data-active="false"] { background: transparent; color: var(--content-secondary); }
+
+/* Radix menus (portal outside .lr-imported) — same pattern as catalog filter menus. */
+.lr-imp-menu { min-width: 220px; padding: var(--imp-s-4); border: 1px solid var(--divider); border-radius: 16px; color: var(--content-primary); background: linear-gradient(var(--background-surface), var(--background-surface)), var(--background-primary); box-shadow: none; }
+.lr-imp-menu .lr-imp-menu-item { min-height: 40px; border-radius: 10px; font: var(--imp-font-small); color: var(--content-primary); cursor: pointer; }
+.lr-imp-menu .lr-imp-menu-item:focus, .lr-imp-menu .lr-imp-menu-item[data-highlighted] { background: color-mix(in srgb, var(--background-surface) 92%, var(--content-primary) 8%); color: var(--content-primary); outline: none; }
+.lr-imp-menu .lr-imp-menu-item[data-state="checked"] { font: var(--imp-font-small-bold); }
+
+.lr-imp-variants-grid, .lr-imp-games-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--layout-card-gap); }
+/* Noninteractive card with a separate real kit ButtonSmall, without nested controls. */
+.lr-imp-variant {
+  border: 0; border-radius: var(--imp-radius-card); padding: var(--imp-card-padding); min-height: 160px; text-align: left; display: flex; flex-direction: column;
+  background: var(--background-surface); color: var(--content-primary); font: inherit; transition: transform .16s;
+}
+.lr-imp-variant small { font: var(--imp-font-caption); color: var(--content-secondary); margin-top: auto; padding-top: var(--imp-s-32); }
+.lr-imp-progress { display: block; width: 100%; margin-top: var(--imp-s-12); }
+.lr-imp-progress > div { background: var(--progress-track); }
+.lr-imp-progress .bg-ds-progress-indicator { background: var(--button-primary-background); }
+.lr-imp-training.is-new .lr-imp-progress .bg-ds-progress-indicator { background: var(--progress-indicator); }
+.lr-imp-variant-summary { display: flex; align-items: center; gap: var(--imp-s-24); width: 100%; margin-top: auto; }
+.lr-imp-variant-progress { flex: 1; min-width: 0; display: flex; flex-direction: column; justify-content: center; gap: var(--imp-s-8); align-self: stretch; }
+.lr-imp-variant-open { flex: 0 0 auto; }
+.lr-imp-variant-open button { width: 32px; min-width: 32px; height: 32px; padding: 0; gap: 0; background: var(--button-secondary-background); color: var(--button-secondary-content); cursor: pointer; transition: background-color .18s, opacity .18s; }
+
+.lr-imp-games-heading { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: var(--imp-s-8) var(--layout-card-gap); margin-bottom: var(--layout-card-gap); }
+.lr-imp-training-panel .lr-imp-games-heading .lr-imp-h2 { margin: 0; }
+@media (max-width: 600px) {
+  .lr-imp-games-heading { flex-direction: column; align-items: flex-start; }
+}
+
+/* Game tiles are artwork buttons (native: art layers + positioned title). */
+.lr-imp-game-card { aspect-ratio: 1; position: relative; overflow: hidden; border: 0; border-radius: var(--imp-radius-panel); background: transparent; padding: 0; text-align: left; transition: background-color .18s; }
+.lr-imp-game-card > img { position: absolute; max-width: none; pointer-events: none; }
+.lr-imp-show-all.is-full { width: 293px; max-width: 100%; margin: var(--imp-title-gap) auto 0; }
+.lr-imp-show-all-icon { transition: transform .2s; }
+.lr-imp-training.is-new .lr-imp-show-all-icon { color: var(--p-white); }
+.lr-imp-show-all button[aria-expanded="true"] .lr-imp-show-all-icon { transform: rotate(180deg); }
+
+
+/* New version (Тренажёры): dark tokens, tiles = --background-surface. */
+.lr-imp-training.is-new .lr-imp-training-panel { margin-inline: 0; padding: 0; background: transparent; border-radius: 0; }
+.lr-imp-training.is-new .lr-imp-variant { height: 160px; }
+.lr-imp-training.is-new .lr-imp-variant small { padding: 0; margin: 0; white-space: nowrap; }
+.lr-imp-training.is-new .lr-imp-progress { margin: 0; }
+.lr-imp-training.is-new .lr-imp-games-panel { margin-inline: 0; }
+.lr-imp-game-card.is-compare { container-type: inline-size; background: var(--background-surface); }
+/* Practice tiles and the theory entry share the variant-card heading role above. */
+.lr .lr-imported .lr-imp-game-card.is-compare h3 { position: absolute; left: var(--imp-card-padding); top: var(--imp-card-padding); width: calc(100% - 2 * var(--imp-card-padding)); color: var(--p-white); z-index: 1; white-space: pre-line; overflow-wrap: anywhere; text-wrap: pretty; }
+.lr-imp-game-card.is-compare > img { right: 0; bottom: 0; width: 80%; height: 80%; object-fit: contain; object-position: right bottom; }
+@media (max-width: 600px) {
+  .lr-imp-training.is-new .lr-imp-games-grid { grid-template-columns: minmax(0, 1fr); }
+  .lr-imp-game-card.is-compare { aspect-ratio: auto; min-height: 200px; }
+  .lr-imp-game-card.is-compare > img { width: 50%; height: 60%; }
+}
+
+/* Theory is a quiet reading entry, not another practice tile. */
+.lr-imp-textbook-card { display: grid; grid-template-columns: minmax(0, 1fr) 120px; align-items: center; gap: var(--imp-s-24); padding: var(--imp-card-padding); border-radius: var(--imp-radius-panel); overflow: hidden; width: min(100%, calc((var(--layout-content-width) - var(--layout-card-gap)) / 2)); background: var(--background-surface); }
+.lr-imp-textbook-copy { display: grid; justify-items: start; gap: var(--imp-s-12); min-width: 0; }
+.lr .lr-imported .lr-imp-textbook-copy h2 { margin: 0; }
+.lr-imp-textbook-card > img { align-self: end; width: calc(100% + var(--imp-card-padding)); max-width: none; height: calc(120px + var(--imp-card-padding)); margin-right: calc(-1 * var(--imp-card-padding)); margin-bottom: calc(-1 * var(--imp-card-padding)); object-fit: contain; object-position: right bottom; }
+.lr-imp-textbook-reader, .lr-imp-textbook-reader article { display: grid; gap: var(--imp-s-16); }
+.lr-imp-textbook-reader article { font: var(--imp-font-body); }
+@media (max-width: 600px) {
+  .lr-imp-textbook-card { grid-template-columns: minmax(0, 1fr) 72px; gap: var(--imp-s-16); }
+  .lr-imp-textbook-card > img { height: calc(96px + var(--imp-card-padding)); }
+}
+
+/* ---------- Olympiads ---------- */
+.lr-imp-olympiads-page { padding: 0 0 calc(var(--spacing) * 18); }
+.lr-imp-olympiads-page .lr-imp-h1 { margin-bottom: var(--imp-s-32); }
+.lr-imp-olympiads-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--layout-card-gap); }
+.lr-imp-olympiad { display: flex; }
+.lr-imp-olympiad-card { position: relative; padding: var(--imp-s-12); min-height: 528px; width: 100%; display: flex; flex-direction: column; gap: var(--imp-s-16); color: var(--content-primary); border-radius: var(--imp-radius-card); transition: background-color .18s; }
+.lr-imp-olympiad-art { width: 100%; aspect-ratio: 4/3; object-fit: contain; border-radius: 16px; }
+.lr-imp-olympiad-info { padding: 0 var(--imp-s-8) var(--imp-s-8); flex: 1; display: flex; flex-direction: column; }
+.lr-imp-olympiad-info .lr-imp-card-title { margin-bottom: var(--imp-s-12); }
+/* Match metadata in the default catalog grid, including icon alignment and spacing. */
+.lr-imp-olympiad-meta { display: flex; flex-direction: column; gap: calc(var(--spacing) * 2.5); padding: 0; margin: 0 0 var(--imp-s-24); list-style: none; font: var(--imp-font-small); color: var(--content-secondary); }
+.lr-imp-olympiad-meta li { display: flex; align-items: flex-start; gap: calc(var(--spacing) * 2.5); }
+.lr-imp-olympiad-meta li > svg { flex: 0 0 20px; margin-top: calc(var(--spacing) * .5); color: var(--content-secondary); }
+.lr-imp-olympiad-cta { margin-top: auto; }
+/* Stretch the existing native button's hit area: one action and one keyboard stop,
+   without nesting buttons or starting the quiz before the introduction. */
+.lr-imp-olympiad-cta > button:enabled::after { content: ""; position: absolute; inset: 0; border-radius: var(--imp-radius-card); }
+.lr-imported .lr-imp-olympiad-cta > button:focus-visible { outline: none; }
+.lr-imp-olympiad-cta > button:focus-visible::after { outline: 3px solid var(--button-tertiary-content); outline-offset: 4px; }
+
+/* ---------- Profile (light page) ---------- */
+.lr-imp-profile-page { padding: 0 0 var(--imp-s-48); display: flex; flex-direction: column; gap: var(--imp-s-32); }
+.lr .lr-imported.lr-imp-profile .lr-imp-h1 { font: var(--imp-font-oceanic-h2); }
+.lr-imp-profile-panel { border-radius: var(--imp-radius-panel); scroll-margin-top: calc(var(--imp-header-h) + var(--imp-s-20)); }
+.lr-imp-profile-panel:focus { outline: none; }
+.lr-imp-profile-panel:focus-visible { outline: 3px solid var(--button-tertiary-content); outline-offset: 2px; }
+.lr-imp-profile-surface { padding: var(--imp-s-32); border-radius: var(--imp-radius-panel); }
+.lr-imp-profile-panel .lr-imp-h2 { margin-bottom: var(--imp-s-24); }
+.lr-imp-personal-data { display: grid; grid-template-columns: 300px 300px 1fr; column-gap: var(--imp-s-48); row-gap: var(--imp-s-24); }
+.lr-imp-personal-data dt { font: var(--imp-font-caption-bold); color: var(--content-secondary); margin-bottom: var(--imp-s-8); }
+.lr-imp-personal-data dd { display: flex; align-items: center; gap: var(--imp-s-8); min-height: 24px; font: var(--imp-font-body); overflow-wrap: anywhere; }
+.lr-imp-personal-data dd.lr-imp-muted { color: var(--content-secondary); font: var(--imp-font-small); }
+.lr-imp-real-purchases { display: grid; gap: var(--imp-s-20); margin-bottom: var(--imp-s-32); }
+/* Purchased CourseCards sit on the white panel: use the secondary surface so they read as cards. */
+.lr-imp-real-purchases .lr-recommend-card { --background-surface: var(--background-surface-secondary); color: var(--content-primary); }
+.lr-imp-real-purchase > p { margin-bottom: var(--imp-s-8); }
+.lr-imp-purchases-empty { display: flex; align-items: center; justify-content: space-between; gap: var(--imp-s-24); flex-wrap: wrap; padding: var(--imp-card-padding); margin-bottom: var(--imp-s-32); }
+.lr-imp-purchases-empty p { max-width: 520px; }
+.lr-imp-purchases-demo { border-top: 1px solid var(--divider); padding-top: var(--imp-s-24); }
+/* Exception: native disclosure button (aria-expanded/controls); the kit has no accordion trigger. */
+.lr-imp-purchases-summary { display: flex; width: 100%; justify-content: space-between; align-items: center; gap: var(--imp-s-24); border: 0; background: transparent; padding: 0; text-align: left; color: var(--content-primary); font: inherit; }
+.lr-imp-purchases-demo.is-open .lr-imp-purchases-summary { margin-bottom: var(--imp-s-16); }
+.lr-imp-purchases-summary strong { display: block; font: var(--imp-font-heading); margin-bottom: var(--imp-s-4); }
+.lr-imp-purchases-summary > span > span:last-child { display: block; font: var(--imp-font-small); color: var(--content-secondary); }
+.lr-imp-purchases-summary > img { width: 24px; height: 24px; transition: transform .2s; }
+.lr-imp-purchases-demo.is-open .lr-imp-purchases-summary > img { transform: rotate(180deg); }
+.lr-imp-demo-badge { display: inline-block; margin-bottom: var(--imp-s-8); padding: var(--imp-s-2) var(--imp-s-8); border-radius: 8px; background: var(--p-majorelle-blue-10); color: var(--button-tertiary-content); font: var(--imp-font-tiny); font-weight: 700; text-transform: uppercase; letter-spacing: .04em; }
+.lr-imp-demo-note { margin-bottom: var(--imp-s-8); }
+.lr-imp-purchase-row { display: grid; grid-template-columns: 104px 88px 1fr 300px; gap: var(--imp-s-24); padding: var(--imp-s-8) 0; border-bottom: 1px solid var(--divider); font: var(--imp-font-small); align-items: center; }
+.lr-imp-purchase-row.is-old { grid-template-columns: 104px 88px 1fr; padding: var(--imp-s-16) 0; }
+.lr-imp-purchase-action { justify-self: end; }
+.lr-imp-cards-button { margin-top: var(--imp-s-16); }
+.lr-imp-cards-button > button { padding-inline: 0; }
+
+/* ---------- Toast + dialogs (portal wrapper carries .lr-imported.lr-imp-light) ---------- */
+.lr-imp-toast {
+  position: fixed; bottom: var(--imp-s-24); left: 50%; transform: translateX(-50%); z-index: 100; max-width: calc(100% - var(--imp-s-32));
+  border-radius: 16px; background: var(--snackbar-success); color: var(--p-white); padding: var(--imp-s-16) var(--imp-s-24);
+  font: var(--imp-font-small-bold); text-align: center; animation: lr-imp-rise .2s ease-out;
+}
+@keyframes lr-imp-rise { from { opacity: 0; transform: translate(-50%, 8px); } to { opacity: 1; transform: translate(-50%, 0); } }
+.lr-imp-overlay { position: fixed; inset: 0; z-index: 60; background: var(--overlay-layer); animation: lr-imp-fade .18s ease-out; }
+.lr-imp-dialog {
+  position: fixed; z-index: 61; left: 50%; top: 50%; transform: translate(-50%, -50%); width: 536px; max-width: calc(100% - var(--imp-s-32)); max-height: calc(100dvh - var(--imp-s-48)); overflow: auto;
+  border-radius: var(--imp-radius-panel); background: linear-gradient(var(--background-modal), var(--background-modal)), var(--background-primary); color: var(--content-primary); padding: var(--imp-s-48);
+  box-shadow: 0 24px 100px var(--p-space-cadet-20); animation: lr-imp-pop .2s ease-out;
+}
+.lr-imp-dialog.is-wide { width: 684px; }
+.lr-imp-portal-night .lr-imp-dialog { background: linear-gradient(var(--background-surface), var(--background-surface)), var(--background-primary); }
+.lr-imp-dialog:focus { outline: none; }
+@keyframes lr-imp-fade { from { opacity: 0; } }
+@keyframes lr-imp-pop { from { opacity: 0; transform: translate(-50%, -48%) scale(.98); } }
+.lr-imp-modal-close { position: absolute; right: var(--imp-s-24); top: var(--imp-s-24); background: var(--background-surface-secondary); border-radius: 50%; width: 40px; height: 40px; }
+.lr-imp-modal-title { font: var(--imp-font-heading-l); color: var(--content-primary); margin: 0 0 var(--imp-s-12); padding-right: var(--imp-s-32); }
+.lr-imp-modal-actions { display: flex; justify-content: center; gap: var(--imp-s-12); margin-top: var(--imp-s-24); flex-wrap: wrap; }
+.lr-imp-quiz-meta { color: var(--content-secondary); margin-bottom: var(--imp-s-24); font: var(--imp-font-caption); }
+.lr-imp-quiz-question { font: var(--imp-font-heading); margin-bottom: var(--imp-s-24); }
+.lr-imp-quiz-answers { display: grid; grid-template-columns: 1fr 1fr; gap: var(--imp-s-12); }
+/* Exception: native ARIA toggle buttons (aria-pressed + data-state) — kit buttons drop these props. Kit large geometry mirrored. */
+.lr-imp-quiz-answer {
+  display: flex; align-items: center; justify-content: center; min-height: 56px; padding: var(--imp-s-16) var(--imp-s-20); border-radius: 20px;
+  border: 2px solid transparent; background: var(--background-surface-secondary); color: var(--content-primary); font: var(--imp-font-small-bold); transition: border-color .15s, background .15s;
+}
+.lr-imp-quiz-answer:disabled { cursor: default; opacity: .6; }
+.lr-imp-quiz-answer.chosen { border-color: var(--button-primary-background); background: var(--p-majorelle-blue-10); }
+.lr-imp-quiz-answer.correct { border-color: var(--success); background: var(--success-background); opacity: 1; }
+.lr-imp-quiz-answer.wrong { border-color: var(--error); background: var(--error-background); opacity: 1; }
+.lr-imp-quiz-feedback { margin-top: var(--imp-s-20); min-height: 24px; font: var(--imp-font-small); }
+.lr-imp-quiz-feedback.is-correct { color: color-mix(in srgb, var(--success) 50%, var(--p-space-cadet)); }
+.lr-imp-quiz-feedback.is-wrong { color: color-mix(in srgb, var(--error) 70%, var(--p-space-cadet)); }
+.lr-imp-quiz-art { width: 100%; max-height: 200px; object-fit: contain; margin-bottom: var(--imp-s-16); }
+.lr-imp-tutor-form { margin-top: var(--imp-s-24); }
+.lr-imp-field-label { display: block; font: var(--imp-font-caption-bold); color: var(--content-secondary); }
+.lr-imp-tutor-select { display: block; width: 100%; height: 48px; margin: var(--imp-s-12) 0 var(--imp-s-20); padding: 0 var(--imp-s-12); border: 0; border-radius: var(--imp-radius-control); background: var(--input-primary-background); color: var(--input-primary-content); font: var(--imp-font-body); }
+.lr-imp-bank-cards { display: grid; gap: var(--imp-s-12); }
+.lr-imp-bank-card { display: flex; align-items: center; gap: var(--imp-s-24); border: 1px solid var(--divider); border-radius: var(--imp-radius-inset); min-height: 74px; padding: var(--imp-s-16) var(--imp-s-24); }
+.lr-imp-bank-card > img { width: 52px; height: 23.4px; }
+.lr-imp-bank-info { flex: 1; font: var(--imp-font-small); }
+.lr-imp-bank-info small { display: block; font: var(--imp-font-tiny); color: var(--content-secondary); }
+.lr-imp-select-all { user-select: all; }
+
+/* ---------- Responsive ---------- */
+@media (max-width: 1279px) {
+  .lr-imp-personal-data { grid-template-columns: 1fr 1fr 1fr; gap: var(--imp-s-24); }
+  .lr-imp-purchase-row { grid-template-columns: 100px 72px 1fr auto; gap: var(--imp-s-16); }
+  .lr-imp-purchase-row.is-old { grid-template-columns: 100px 72px 1fr; }
+}
+@media (max-width: 900px) {
+  .lr-imported { --imp-panel-padding: calc(var(--spacing) * 7); --imp-section-gap: var(--imp-s-48); }
+  .lr-imp-variants-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .lr-imp-games-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .lr-imp-variant { padding: var(--imp-s-20); }
+  .lr-imp-olympiads-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .lr-imp-olympiad-card { min-height: 490px; }
+  .lr-imp-personal-data { grid-template-columns: 1fr 1fr; }
+  .lr-imp-empty-cell { display: none; }
+  .lr-imp-purchase-row { grid-template-columns: 100px 80px 1fr; }
+  .lr-imp-purchase-action { grid-column: 3; justify-self: start; }
+  .lr-imp-purchase-row.is-old { grid-template-columns: 100px 80px 1fr; }
+  .lr-imp-profile-surface { padding: calc(var(--spacing) * 7); }
+  .lr-imp-variant-summary { gap: var(--imp-s-16); }
+}
+@media (max-width: 600px) {
+  .lr-imported { --imp-card-padding: var(--imp-s-16); --imp-title-gap: var(--imp-s-24); }
+  .lr-imp-training-page { padding-bottom: calc(var(--spacing) * 24); gap: var(--imp-s-32); }
+  .lr-imp-training.is-new .lr-imp-training-intro { margin-bottom: calc(var(--imp-title-gap) - var(--imp-s-32)); }
+  .lr-imp-training-panel { padding: var(--imp-s-24) var(--imp-s-20); }
+  .lr-imp-homework-card { width: 100%; }
+  .lr-imp-homework-image { width: 80px; height: 80px; }
+  .lr-imp-training.is-new .lr-imp-homework-card { grid-template-columns: 80px minmax(0, 1fr); column-gap: var(--imp-s-24); }
+  .lr-imp-training.is-new .lr-imp-homework-image { width: 80px; height: 80px; }
+  .lr-imp-training.is-new .lr-imp-homework-info { display: contents; }
+  .lr-imp-homework-copy { grid-column: 2; grid-row: 1; }
+  .lr-imp-homework-actions { grid-column: 1 / -1; grid-row: 2; width: 100%; }
+  .lr-imported .lr-imp-filters > button[data-imp-tool] { min-width: 116px; }
+  .lr-imported .lr-imp-chip-group > button { min-width: 56px; padding-inline: var(--imp-s-12); }
+  .lr-imp-variants-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .lr-imp-variant { min-height: 140px; }
+  .lr-imp-variant small { font: var(--imp-font-tiny); padding-top: calc(var(--spacing) * 7); }
+  .lr-imp-games-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .lr-imp-show-all.is-full { margin-top: var(--imp-s-24); }
+  .lr-imp-training.is-new .lr-imp-variant { height: 150px; min-height: 150px; }
+  .lr-imp-variant-summary { gap: var(--imp-s-8); }
+  .lr-imp-olympiads-page { padding: 0 0 var(--imp-s-40); }
+  .lr-imp-olympiads-page .lr-imp-h1 { margin-bottom: var(--imp-s-24); }
+  .lr-imp-olympiads-grid { grid-template-columns: 1fr; }
+  .lr-imp-olympiad-card { min-height: 0; }
+  .lr-imp-olympiad-art { max-height: 300px; }
+  .lr-imp-profile-page { padding: 0 0 var(--imp-s-40); gap: var(--imp-s-24); }
+  .lr-imp-profile-surface { padding: var(--imp-s-24) var(--imp-s-20); }
+  .lr-imp-personal-data { grid-template-columns: 1fr; gap: var(--imp-s-20); }
+  .lr-imp-purchases-empty .lr-imp-action { width: 100%; }
+  .lr-imp-purchases-empty .lr-imp-action > button { width: 100%; }
+  .lr-imp-purchase-row, .lr-imp-purchase-row.is-old { grid-template-columns: 1fr 1fr; gap: var(--imp-s-8); padding: var(--imp-s-16) 0; }
+  .lr-imp-purchase-row > span:nth-child(3) { grid-column: 1 / -1; }
+  .lr-imp-purchase-action { grid-column: 1 / -1; justify-self: stretch; margin-top: var(--imp-s-8); }
+  .lr-imp-purchase-action > button { width: 100%; white-space: normal; }
+  .lr-imp-dialog { padding: var(--imp-s-48) var(--imp-s-24) calc(var(--spacing) * 7); max-height: calc(100dvh - var(--imp-s-32)); }
+  .lr-imp-modal-close { top: var(--imp-s-16); right: var(--imp-s-16); width: 32px; height: 32px; }
+  .lr-imp-quiz-answers { grid-template-columns: 1fr; }
+  .lr-imp-bank-card { padding: var(--imp-s-16) var(--imp-s-12); gap: var(--imp-s-12); }
+  .lr-imp-bank-card > img { width: 44px; height: auto; }
+}
+@media (max-width: 360px) {
+  .lr-imp-training.is-new .lr-imp-variant { padding: var(--imp-s-12); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .lr-imported *, .lr-imported *::before, .lr-imported *::after { transition: none !important; animation: none !important; }
+}

@@ -1,0 +1,62 @@
+/* /catalog purchase-state preview: owned courses + floating stage switcher. */
+.lr-catalog--owned { padding-top: var(--layout-page-top); }
+.lr-cps-owned { margin-bottom: var(--imp-section-gap); }
+.lr-cps-owned-head { display: flex; flex-direction: column; align-items: flex-start; gap: var(--layout-card-gap); margin-bottom: var(--imp-title-gap); }
+.lr-cps-owned-head .lr-page-title { margin: 0; }
+.lr-cps-owned-head .lr-page-title h1 { margin: 0; font: var(--design-oceanic-weight) var(--design-oceanic-h2-size)/var(--design-oceanic-h2-line-height) var(--design-oceanic-family), sans-serif; letter-spacing: var(--design-oceanic-letter-spacing); }
+.lr-cps-platform-note { color: var(--content-secondary); font: var(--body-small-regular-font-weight) var(--body-small-regular-font-size)/var(--body-small-regular-line-height) var(--body-small-regular-font-family), sans-serif; }
+.lr-imported .lr-cps-platform-note { margin: 0; }
+.lr-cps-owned-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--layout-card-gap); }
+.lr-cps-card { display: flex; flex-direction: column; gap: var(--imp-s-12); padding: var(--imp-card-padding); border-radius: var(--imp-radius-panel); background: var(--background-surface); border: 0; color: var(--content-primary); min-width: 0; }
+.lr-cps-card-head { display: flex; align-items: center; gap: var(--imp-s-40); min-height: 80px; }
+.lr-cps-card-head > div { min-width: 0; }
+.lr-cps-card:focus-visible { outline: 3px solid var(--button-tertiary-content); outline-offset: 4px; }
+.lr-cps-portrait { flex: none; width: 72px; height: 72px; object-fit: cover; object-position: center 20%; border-radius: 16px; display: block; }
+.lr-cps-card-body { display: flex; flex-direction: column; flex: 1; min-width: 0; }
+.lr .lr-cps-title { margin: 0; font: var(--design-font-card-title); letter-spacing: var(--design-oceanic-letter-spacing); color: var(--content-primary); overflow-wrap: break-word; }
+.lr-imported .lr-cps-teacher { margin-top: var(--imp-s-8); }
+.lr-cps-teacher { margin: 0; color: var(--content-secondary); font: var(--body-small-regular-font-weight) var(--body-small-regular-font-size)/var(--body-small-regular-line-height) var(--body-small-regular-font-family), sans-serif; }
+.lr-cps-actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--layout-card-gap); margin-top: auto; }
+.lr-cps-external { display: inline-flex; align-items: center; justify-content: center; gap: calc(var(--spacing) * .5); min-height: 44px; padding: 13px 16px; border-radius: 17px; text-decoration: none;
+  background: var(--button-primary-background); color: var(--button-primary-content);
+  font: var(--imp-font-caption-bold); transition: background-color .18s; }
+.lr-imported .lr-cps-external { color: var(--button-primary-content); }
+.lr-cps-external:focus-visible { outline: 3px solid var(--button-tertiary-content); outline-offset: 2px; }
+@media (hover: hover) and (pointer: fine) { .lr-cps-external:hover { opacity: .88; } }
+.lr-cps-all-heading { margin: 0 0 var(--layout-card-gap); font: var(--design-oceanic-weight) var(--design-oceanic-h3-size)/var(--design-oceanic-h3-line-height) var(--design-oceanic-family), sans-serif; letter-spacing: var(--design-oceanic-letter-spacing); }
+.lr-cps-all { margin-bottom: 0; }
+.lr-cps-all .lr-catalog-toolbar { justify-content: flex-start; }
+
+/* Floating stage switcher. */
+.lr-cps-spacer { height: calc(96px + env(safe-area-inset-bottom, 0px)); }
+.lr-cps-switcher { position: fixed; z-index: 30; right: max(16px, env(safe-area-inset-right, 0px)); bottom: max(16px, env(safe-area-inset-bottom, 0px));
+  display: flex; gap: 4px; margin: 0; padding: 4px; border: 1px solid var(--divider); border-radius: 16px; min-inline-size: 0;
+  background: linear-gradient(var(--background-surface), var(--background-surface)), var(--background-primary);
+  box-shadow: 0 12px 40px color-mix(in srgb, var(--p-space-cadet, #211849) 35%, transparent); animation: lr-cps-rise .24s ease-out; }
+.lr-cps-switcher-legend { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.lr-cps-switcher-option { position: relative; display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 8px 14px; border-radius: 12px; cursor: pointer; color: var(--content-secondary); white-space: nowrap;
+  font: var(--caption-bold-font-weight) var(--caption-bold-font-size)/var(--caption-bold-line-height) var(--caption-bold-font-family), sans-serif; transition: background-color .18s, color .18s; }
+.lr-cps-switcher-option input { position: absolute; inset: 0; opacity: 0; margin: 0; cursor: pointer; }
+.lr-cps-switcher-option[data-active="true"] { background: var(--chip-active); color: var(--chip-content-active); }
+.lr-cps-switcher-option:has(input:focus-visible) { outline: 3px solid var(--button-tertiary-content); outline-offset: 2px; }
+@media (hover: hover) and (pointer: fine) { .lr-cps-switcher-option[data-active="false"]:hover { color: var(--content-primary); background: var(--background-surface-secondary); } }
+@keyframes lr-cps-rise { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+@media (max-width: 1000px) {
+  .lr-cps-owned-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 640px) {
+  .lr-cps-owned-grid { grid-template-columns: minmax(0, 1fr); }
+  .lr-cps-switcher { left: max(8px, env(safe-area-inset-left, 0px)); right: max(8px, env(safe-area-inset-right, 0px)); bottom: max(8px, env(safe-area-inset-bottom, 0px)); }
+  .lr-cps-switcher-option { flex: 1 1 0; min-width: 0; padding: 6px 4px; white-space: normal; text-align: center; }
+  .lr-cps-spacer { height: calc(88px + env(safe-area-inset-bottom, 0px)); }
+  .lr-cps-actions > * { max-width: 100%; }
+}
+@media (max-width: 600px) {
+  .lr-cps-owned { margin-bottom: var(--imp-s-32); }
+  .lr-cps-card-head { gap: var(--imp-s-24); }
+  .lr-cps-actions { gap: var(--imp-s-8); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .lr-cps-switcher { animation: none; }
+  .lr-cps-switcher-option, .lr-cps-external { transition: none; }
+}
