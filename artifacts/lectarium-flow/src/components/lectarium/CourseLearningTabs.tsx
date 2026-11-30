@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState, type KeyboardEvent } from 'react';
-import { CircleCheck, ClipboardList, MessageSquare, MonitorPlay, Pencil, Play, Video } from 'lucide-react';
+import { CircleCheck, ClipboardList, MessageSquare, MonitorPlay, Pencil, Video } from 'lucide-react';
 
 const learningSteps = [
   {
@@ -30,9 +30,7 @@ const learningSteps = [
     eyebrow: '10–15 минут',
     title: 'Закрепляй тему на практике',
     description: 'Смотри объяснение эксперта, затем закрепляй тему тестом',
-    primaryAction: 'Попробовать задания',
     secondaryAction: 'Пошаговые задания и подсказки',
-    actionIcon: Play,
     image: 'course-learning-practice-1795523693288.png',
     width: 1252,
     height: 778,
@@ -44,9 +42,7 @@ const learningSteps = [
     eyebrow: 'Каждый месяц',
     title: 'Проверяй себя на пробниках',
     description: 'Тренируйся в формате экзамена и понимай, какие темы стоит подтянуть',
-    primaryAction: 'Посмотреть пример',
     secondaryAction: 'Результаты и разбор ошибок',
-    actionIcon: Play,
     image: 'course-learning-mocks-1795523423425.png',
     width: 1202,
     height: 750,
@@ -58,9 +54,7 @@ const learningSteps = [
     eyebrow: 'Помощь куратора',
     title: 'Получай помощь, когда застрял',
     description: 'Задавай вопросы по теме и получай поддержку куратора в удобном формате',
-    primaryAction: 'Открыть чат',
     secondaryAction: 'Ответим по теме курса',
-    actionIcon: MessageSquare,
     image: 'course-learning-support-curator.png',
     width: 1280,
     height: 720,
@@ -167,12 +161,6 @@ export function CourseLearningTabs() {
           <h3>{activeStep.title}</h3>
           <p>{activeStep.description}</p>
           <div className="cd-learning-actions" data-testid={`learning-actions-${activeStep.id}`}>
-            {activeStep.id !== 'theory' && activeStep.id !== 'webinars' && (
-              <div className="cd-learning-primary-action">
-                <activeStep.actionIcon size={22} fill={activeStep.actionIcon === Play ? 'currentColor' : 'none'} aria-hidden="true" />
-                <span>{activeStep.primaryAction}</span>
-              </div>
-            )}
             <div className="cd-learning-secondary-action">
               <CircleCheck size={20} aria-hidden="true" />
               <span>{activeStep.secondaryAction}</span>

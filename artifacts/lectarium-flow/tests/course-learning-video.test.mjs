@@ -14,8 +14,8 @@ test('mini-lessons tab embeds the provided responsive Rutube player', () => {
   assert.match(component, /allow="clipboard-write; autoplay"/);
   assert.match(component, /allowFullScreen/);
   assert.match(styles, /\.cd-learning-video \{[^}]*width: 100%;[^}]*aspect-ratio: 16 \/ 9;/);
-  assert.match(component, /activeStep\.id !== 'theory' && activeStep\.id !== 'webinars' && \([\s\S]*?cd-learning-primary-action/);
-  for (const id of ['theory', 'webinars']) {
+  assert.doesNotMatch(component, /cd-learning-primary-action|Попробовать задания|Посмотреть пример|Открыть чат/);
+  for (const id of ['theory', 'webinars', 'practice', 'mocks', 'support']) {
     const step = component.split(`id: '${id}',`)[1]?.split('\n  },')[0];
     assert.ok(step);
     assert.doesNotMatch(step, /primaryAction:|actionIcon:/);

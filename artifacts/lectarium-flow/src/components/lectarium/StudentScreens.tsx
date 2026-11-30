@@ -91,7 +91,7 @@ export function CatalogScreen({ offers, purchases, grade, onNavigate, onOpenCour
                   catalogContent={getCatalogCardContent(course.id)}
                   teacherName={getTeacherShortName(course.teacherInstrumental)}
                   href={`${import.meta.env.BASE_URL.replace(/\/$/, '')}${available ? coursePath(available) : `${catalogBase()}${catalogBase().includes('?') ? '&' : '?'}course=${encodeURIComponent(course.id)}`}`}
-                  imageSrc={`${import.meta.env.BASE_URL}images/catalog-teachers/${course.image}`} imageAlt={`Преподаватель — ${course.teacher}`}
+                  imageSrc={`${import.meta.env.BASE_URL}images/catalog-teachers/${course.image}`} imageAlt={`Эксперт — ${course.teacher}`}
                   buttonLabel="Подробнее о курсе" onOpen={() => openCourse(course)} />;
   });
   const empty = !matching.length ? <div className="lr-card lr-notice lr-empty-copy" role="status">
@@ -268,7 +268,7 @@ export function CatalogScreen({ offers, purchases, grade, onNavigate, onOpenCour
         }}>
           <DialogHeader>
             <DialogTitle>{preview ? getCatalogCourseTitle(preview) : ''}</DialogTitle>
-            <DialogDescription>Преподаватель — {preview?.teacher}</DialogDescription>
+            <DialogDescription>Эксперт — {preview?.teacher}</DialogDescription>
           </DialogHeader>
           <p>Подробная программа этого курса пока не добавлена в прототип.</p>
         </DialogContent>

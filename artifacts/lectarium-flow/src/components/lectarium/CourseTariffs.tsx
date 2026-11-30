@@ -29,7 +29,7 @@ export function CourseTariffs({ tariffs, onChoosePlan }: Props) {
             </p>
           ))}
           <ul className="ct-benefits" role="list">
-            {rows.filter((row) => p.own.has(row.source)).map((row) => (
+            {rows.filter((row) => p.own.has(row.source)).sort((a, b) => p.id === 'premium' ? Number(a.id === 'guarantee') - Number(b.id === 'guarantee') : 0).map((row) => (
               <li key={row.id} className={`ct-row${row.id === 'guarantee' ? ' is-guarantee' : ''}`}>
                 <img className="ct-icon" src={`${import.meta.env.BASE_URL}images/course-outcome-check.png`} width={24} height={25} alt="" aria-hidden="true" />
                 <span className="ct-text">

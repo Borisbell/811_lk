@@ -10,7 +10,7 @@ export type CatalogCardContent = {
 // subject offering, not tariff-specific extras or separate grade curricula.
 const ege = (path: string, highlight: string, confirmedTenMonths = true): CatalogCardContent => ({
   volume: confirmedTenMonths ? '10 месяцев · 120 часов' : '120 часов подготовки',
-  format: 'Мини-уроки и практические вебинары',
+  format: 'Мини-занятия и практические вебинары',
   highlight,
   source: `https://lectarium.ru/ege/${path}`,
   ...(confirmedTenMonths ? { durationSource: 'https://lectarium.ru/courses' } : {}),

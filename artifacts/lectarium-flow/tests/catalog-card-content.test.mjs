@@ -26,7 +26,7 @@ test('formats stay exam-specific and unverified durations are not copied across 
       assert.equal(content.format, 'Онлайн-занятия по 1,5–2 часа');
       assert.doesNotMatch(content.volume, /месяц/);
     } else {
-      assert.equal(content.format, 'Мини-уроки и практические вебинары');
+      assert.equal(content.format, 'Мини-занятия и практические вебинары');
     }
     if (/месяц/.test(content.volume)) assert.equal(content.durationSource, 'https://lectarium.ru/courses');
   }

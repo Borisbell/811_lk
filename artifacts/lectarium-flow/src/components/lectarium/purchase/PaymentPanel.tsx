@@ -99,7 +99,7 @@ export function PaymentPanel({ price, onPaid, onProcessingChange }: {
         </label>
         <div className="lr-co-renewal-notice" id="co-auto-renew-notice" role="note" data-testid="text-auto-renew-notice">
           <span className="lr-co-renewal-icon" aria-hidden="true">i</span>
-          <p><strong>Обратите внимание:</strong> 24.12.2026 полный доступ к пакету курсов автоматически продлится на месяц по цене <strong>3 910₽</strong>. Соглашаясь на автопродление, вы разрешаете автоматическое продление подписки. Вы можете отменить автопродление сейчас, сняв отметку, или в любое время в личном кабинете.</p>
+          <p>24.12.2026 курс автоматически продлится на месяц, с карты спишется 3 000 ₽. Отключить автопродление можно сейчас, сняв отметку, или позже в личном кабинете.</p>
         </div>
       </section>
       <p className="lr-co-caption lr-co-payment-consent" data-testid="text-payment-consent">

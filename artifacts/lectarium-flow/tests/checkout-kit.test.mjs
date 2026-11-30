@@ -98,7 +98,7 @@ test('automatic renewal notice and consent copy sit below card payment and befor
   assert.ok(payment.includes('Нажимая "Оплатить", я соглашаюсь на передачу персональных данных в ООО "ПРЕПРЕП.РУ" и принимаю пользовательскую документацию'));
   assert.match(payment, /Продлевать автоматически/);
   assert.match(payment, /checked=\{autoRenew\}/);
-  assert.match(payment, /24\.12\.2026 полный доступ к пакету курсов автоматически продлится на месяц по цене/);
+  assert.match(payment, /24\.12\.2026 курс автоматически продлится на месяц, с карты спишется 3 000 ₽\. Отключить автопродление можно сейчас, сняв отметку, или позже в личном кабинете\./);
   assert.doesNotMatch(payment, /Деньги за отдельные предметы, входящие в него, больше списываться не будут/);
   for (const logo of ['payment-mir.svg', 'payment-visa.svg', 'payment-mastercard.svg']) assert.ok(payment.includes(logo));
   assert.match(css, /\.lr-co-renewal-notice p \{ margin: 0; font: var\(--imp-font-caption\); line-height: 1\.5; \}/);

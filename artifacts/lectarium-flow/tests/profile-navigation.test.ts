@@ -21,7 +21,7 @@ test('the shared header opens the profile directly with the same selected naviga
 test('exit stays available on the profile page without removing sections or changing demo-session behavior', () => {
   const profile = read('imported/ImportedProfileScreen.tsx');
   for (const id of ['personal', 'purchases', 'portfolio']) assert.ok(profile.includes(`id="${id}"`));
-  assert.match(profile, /<ImpButton variant="tertiary" size="medium" data-testid="button-logout" onClick=\{\(\) => onNavigate\('\/logout'\)\}/);
+  assert.match(profile, /<ImpButton variant="primary" size="medium" data-testid="button-logout" onClick=\{\(\) => onNavigate\('\/logout'\)\}/);
   assert.match(profile, /<a className="lr-imp-profile-terms-link" data-testid="link-terms" href="https:\/\/static\.uchi\.ru\/files\/ultima_frontend\/math_landing\/modal\/offert\.pdf" target="_blank" rel="noreferrer">/);
   assert.match(profile, /Условия использования сервиса/);
   assert.match(profile, /showPurchases && courseRows\.length > 0[\s\S]*?Сервис предоставляется ООО "ПРЕПРЕП\.РУ"/);
