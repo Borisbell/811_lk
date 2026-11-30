@@ -115,7 +115,7 @@
 .lr-catalog-hero--stage[data-variant='2'] .lr-hero-sticker { width: 46px; }
 .lr-catalog-shell .lr-catalog-hero--stage[data-variant='3'] { display: block; height: 412px; min-height: 412px; padding: 0; }
 .lr-catalog-hero--stage[data-variant='3'] > .lr-hero-side { display: none; }
-.lr-catalog-shell .lr-catalog-hero--stage[data-variant='3'] .lr-catalog-header { position: absolute; left: 15.5833%; top: 60px; width: 340px; }
+.lr-catalog-shell .lr-catalog-hero--stage[data-variant='3'] .lr-catalog-header { position: absolute; left: 7.1667%; top: 60px; width: 340px; }
 .lr-catalog-shell .lr-catalog-hero--stage[data-variant='3'] h1 { align-items: flex-start; font-size: 71.3px; line-height: 71.3px; text-align: left; }
 .lr-catalog-hero--stage[data-variant='3'] .lr-page-title::before { display: none; }
 .lr-catalog-hero--stage[data-variant='3'] .lr-catalog-explainer { position: absolute; left: 46.25%; top: 15px; width: 51%; height: 341px; margin: 0; border-radius: 22px; }
@@ -129,13 +129,13 @@
 .lr-variant-glows img { position: absolute; }
 .lr-variant-art { position: absolute; inset: 0; z-index: 3; pointer-events: none; }
 .lr-variant-art img { position: absolute; }
-.lr-variant-glow-purple { left: 42.89%; top: -38px; }
+.lr-variant-glow-purple { left: 39.56%; top: -58px; }
 .lr-variant-glow-green { left: 53.72%; top: 62px; }
-.lr-variant-girl { left: -4.083%; top: 104px; width: 233.445px; height: 241.759px; z-index: 3; }
-.lr-variant-boy { left: 86.75%; top: 207px; width: 176px; height: 187px; z-index: 3; }
-.lr-variant-fire { left: 5.75%; top: 57px; width: 74px; height: 74px; z-index: 3; }
-.lr-variant-heart { left: 97.416%; top: 194px; width: 96px; height: 96px; z-index: 3; }
-.lr-variant-rocket { left: 40.417%; top: 269px; width: 108px; height: 110.447px; z-index: 3; }
+.lr-variant-girl { left: 39%; top: 197px; width: 163.248px; height: 173.451px; z-index: 3; }
+.lr-variant-boy { left: 87%; top: 209px; width: 168px; height: 178.5px; z-index: 3; }
+.lr-variant-fire { left: 37.6667%; top: 177px; width: 74px; height: 74px; z-index: 3; }
+.lr-variant-heart { left: 96%; top: 192px; width: 96px; height: 96px; z-index: 3; }
+.lr-variant-rocket { left: 92.5%; top: -17px; width: 108px; height: 110.447px; z-index: 3; }
 .lr-catalog-hero--stage .lr-hero-sticker--fire, .lr-variant-fire { animation: lr-sticker-sway 5.7s ease-in-out -1.2s infinite; }
 .lr-catalog-hero--stage .lr-hero-sticker--heart, .lr-variant-heart { animation: lr-sticker-sway 7.3s ease-in-out -4.1s infinite reverse; }
 .lr-variant-rocket { animation: lr-sticker-sway 6.4s ease-in-out -2.8s infinite; }
