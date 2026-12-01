@@ -53,8 +53,8 @@ export function CatalogScreen({ offers, purchases, grade, onNavigate, onOpenCour
   const [preview, setPreview] = useState<CatalogCourse | null>(null);
   const previewTrigger = useRef<HTMLElement | null>(null);
   const search = useSearch();
-  const variantParam = new URLSearchParams(search).get('variant');
-  const variant = variantParam === '2' ? 2 : variantParam === '3' ? 3 : 1;
+  // Previous three-variant comparison is preserved in tag courses-three-variants-d8073a4.
+  const variant = 3;
   const [, setLocation] = useLocation();
   // Presentation-only preview stage; never touches purchases or stored state.
   const stage = parseCatalogStage(search);
@@ -161,13 +161,6 @@ export function CatalogScreen({ offers, purchases, grade, onNavigate, onOpenCour
               </div>);
   return (
     <AppShell active="catalog" onNavigate={onNavigate}>
-      {layout === 'grid' && <div className="lr-catalog-variant-switch" role="group" aria-label="Вариант дизайна курсов">
-        {[1, 2, 3].map(value => <button key={value} type="button" aria-pressed={variant === value} onClick={() => {
-          const params = new URLSearchParams(search);
-          params.set('variant', String(value));
-          setLocation(`/catalog?${params}`, { replace: true });
-        }}>{value}</button>)}
-      </div>}
       <div className={`lr-content lr-catalog${stage !== 'before' ? ' lr-catalog--owned' : ''}`}>
         {stage !== 'before' && <>
           <OwnedCourses count={previewCount} courseIds={ownedCourseIds} onOpenCourse={onOpenCourse} />
