@@ -23,9 +23,12 @@ export function OlympiadScreen({ onNavigate }: { onNavigate: (path: string) => v
         <div className="lr-imp-page lr-imp-olympiads-page">
           <h1 className="lr-imp-h1">Олимпиады</h1>
           <div className="lr-imp-olympiads-grid">
-            {olympiads.map((o, i) => (
+            {olympiads.map((o, i) => {
+              const ongoing = i < 3;
+              return (
               <article key={o.title} className="lr-imp-olympiad" data-testid={`card-olympiad-${i}`}>
                 <Surface className="lr-imp-olympiad-card" style={{ backgroundColor: 'var(--olympiad-card-background, var(--background-surface))' }}>
+                <span className={`lr-imp-olympiad-badge ${ongoing ? 'is-ongoing' : 'is-awarding'}`} data-testid={`badge-olympiad-${i}`}>{ongoing ? 'Идёт' : 'Награждение'}</span>
                 <img className="lr-imp-olympiad-art" src={o.art} alt="" />
                 <div className="lr-imp-olympiad-info">
                   <h2 className="lr-imp-card-title">{o.title}</h2>
@@ -33,11 +36,16 @@ export function OlympiadScreen({ onNavigate }: { onNavigate: (path: string) => v
                     <li><CalendarDays size={20} aria-hidden="true" /><span>{OLYMPIAD_DATES}</span></li>
                     <li><BadgeCheck size={20} aria-hidden="true" /><span>В перечне Минпросвещения</span></li>
                   </ul>
-                  <ImpButton text="Участвовать" variant="brand" fullWidth className="lr-imp-olympiad-cta" data-testid={`button-olympiad-${i}`} aria-label={`Участвовать в олимпиаде «${o.title}»`} aria-haspopup="dialog" onClick={() => setView({ kind: 'intro', index: i })} />
+                  {ongoing ? (
+                    <ImpButton text="Участвовать" variant="brand" fullWidth className="lr-imp-olympiad-cta" data-testid={`button-olympiad-${i}`} aria-label={`Участвовать в олимпиаде «${o.title}»`} aria-haspopup="dialog" onClick={() => setView({ kind: 'intro', index: i })} />
+                  ) : (
+                    <ImpButton text="Подробнее" variant="primary" fullWidth className="lr-imp-olympiad-cta" data-testid={`button-olympiad-${i}`} aria-label={`Подробнее об олимпиаде «${o.title}»`} aria-haspopup="dialog" onClick={() => setView({ kind: 'intro', index: i })} />
+                  )}
                 </div>
                 </Surface>
               </article>
-            ))}
+              );
+            })}
           </div>
         </div>
       </div>

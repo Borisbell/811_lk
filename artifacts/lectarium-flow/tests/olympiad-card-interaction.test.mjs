@@ -10,13 +10,26 @@ const hover = read('interaction-states.css');
 
 test('whole-card activation reuses the single accessible kit button and opens only the introduction', () => {
   const card = screen.slice(screen.indexOf('<article'), screen.indexOf('</article>'));
-  assert.equal((card.match(/<ImpButton /g) || []).length, 1);
-  assert.match(card, /text="Участвовать"/);
+  const branches = card.split(/\?\s*\(/).slice(1);
+  assert.equal((card.match(/<ImpButton /g) || []).length, 2, 'one kit button per status branch');
+  assert.match(card, /text="Участвовать" variant="brand"/);
   assert.match(card, /aria-label=\{`Участвовать в олимпиаде «\$\{o.title\}»`\}/);
-  assert.match(card, /aria-haspopup="dialog"/);
-  assert.match(card, /onClick=\{\(\) => setView\(\{ kind: 'intro', index: i \}\)\}/);
+  assert.match(card, /text="Подробнее" variant="primary"/);
+  assert.match(card, /aria-label=\{`Подробнее об олимпиаде «\$\{o.title\}»`\}/);
+  assert.equal((card.match(/aria-haspopup="dialog"/g) || []).length, 2);
+  assert.equal((card.match(/onClick=\{\(\) => setView\(\{ kind: 'intro', index: i \}\)\}/g) || []).length, 2);
   assert.doesNotMatch(card, /role="button"|tabIndex|onKeyDown|<button|<a\b|kind: 'quiz'/);
+  assert.ok(branches.length >= 1);
   assert.match(screen, /text="Начать олимпиаду"[\s\S]*?kind: 'quiz'/);
+});
+
+test('the first three cards show the "Идёт" badge, the rest the "Награждение" badge in the top-right corner', () => {
+  assert.match(screen, /const ongoing = i < 3;/);
+  assert.match(screen, /ongoing \? 'Идёт' : 'Награждение'/);
+  assert.match(screen, /lr-imp-olympiad-badge \$\{ongoing \? 'is-ongoing' : 'is-awarding'\}/);
+  assert.match(css, /\.lr-imp-olympiad-badge \{ position: absolute; top: var\(--imp-s-12\); right: var\(--imp-s-12\);[^}]*padding: var\(--imp-s-4\) var\(--imp-s-12\); border-radius: 8px; background: #ff6170; color: var\(--p-white\); font-size: 14px; font-style: normal; font-weight: 700; line-height: 20px; text-align: center;/);
+  assert.match(css, /\.lr-imp-olympiad-badge\.is-awarding \{ background: #634ad6; \}/);
+  assert.doesNotMatch(css, /\.lr-imp-olympiad-badge[^}]*text-transform/);
 });
 
 test('the native hit area and keyboard focus cover the card without changing button geometry', () => {
