@@ -120,7 +120,7 @@ export function CourseLandingPage({ subject, title, onNavigate, onChoosePlan, ac
             ))}
             <details className="cd-stats-help">
               <summary aria-label="О показателях статистики"><CircleHelp size={18} aria-hidden="true" /></summary>
-              <p>{data.statisticsNote ?? 'Общие показатели школы из предоставленного макета, а не результаты конкретного курса. Источник и дата рейтинга «№1» в макете не указаны.'}</p>
+              <p>{data.statisticsNote ?? 'По данным исследования Smart Ranking, 2025, в ГК Учи.ру.'}</p>
             </details>
           </div> : <div className="cd-stats">
             <div><strong>{data?.hero?.hours ?? 120}</strong><span>часов программы</span></div>

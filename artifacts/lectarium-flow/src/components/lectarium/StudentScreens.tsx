@@ -17,8 +17,8 @@ import { getCatalogCardContent } from './catalogCardContent';
 import { getTeacherShortName } from './teacherNames';
 import type { CourseOffer, Purchase } from './prototypeState';
 import { courseSubjects, type CourseSubject } from './subjects';
-import { catalogCourses, catalogGrades, catalogExamForGrade, catalogGradeForExam, hasNonDefaultCatalogFilters, filterCatalogCourses, getCatalogCourseTitle, type CatalogCourse, type CatalogExamFilter } from './catalogCourses';
-import { DropdownMenu, DropdownMenuTrigger, DropdownMenuContent, DropdownMenuRadioGroup, DropdownMenuRadioItem } from '../ui/dropdown-menu';
+import { catalogCourses, catalogGradeForExam, hasNonDefaultCatalogFilters, filterCatalogCourses, getCatalogCourseTitle, type CatalogCourse, type CatalogExamFilter } from './catalogCourses';
+import { DropdownMenu, DropdownMenuTrigger, DropdownMenuContent } from '../ui/dropdown-menu';
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription } from '../ui/dialog';
 
 const IMG = `${import.meta.env.BASE_URL}images/`;
@@ -104,32 +104,7 @@ export function CatalogScreen({ offers, purchases, grade, onNavigate, onOpenCour
     setExam(next);
     setSelectedGrade((current) => catalogGradeForExam(next, current));
   };
-  const chooseGrade = (value: string) => {
-    const nextGrade = Number(value);
-    const nextExam = catalogExamForGrade(nextGrade);
-    if (nextExam === null) return;
-    setSelectedGrade(nextGrade);
-    setExam(nextExam);
-  };
   const toolbar = (layout === 'grid' && <div className="lr-catalog-toolbar" role="region" aria-label="Фильтры курсов">
-                <DropdownMenu>
-                  <DropdownMenuTrigger asChild>
-                    <Chip className="lr-catalog-tool" data-testid="button-grade"
-                      label={selectedGrade === null ? 'Класс' : `${selectedGrade} класс`}
-                      iconRight={<ChevronDown size={16} aria-hidden="true" />}
-                      aria-pressed={undefined}
-                      aria-label={selectedGrade === null ? 'Выбрать класс' : `Выбрать класс, сейчас ${selectedGrade}`} />
-                  </DropdownMenuTrigger>
-                  <DropdownMenuContent align="start" className="lr-catalog-grid-menu" aria-label="Класс">
-                    <DropdownMenuRadioGroup value={selectedGrade === null ? '' : String(selectedGrade)} onValueChange={chooseGrade}>
-                      {catalogGrades.map((item) => (
-                        <DropdownMenuRadioItem key={item} value={String(item)} className="lr-catalog-grid-menu-item" data-testid={`option-grade-${item}`}>
-                            {item} класс
-                        </DropdownMenuRadioItem>
-                      ))}
-                    </DropdownMenuRadioGroup>
-                  </DropdownMenuContent>
-                </DropdownMenu>
                 <div className="lr-catalog-exam-control" role="group" aria-label="Выбрать экзамен">
                   <ChipGroup chips={['ЕГЭ', 'ОГЭ']} selected={exam} className="lr-catalog-toolbar-group"
                     onSelect={(item) => {
@@ -188,6 +163,7 @@ export function CatalogScreen({ offers, purchases, grade, onNavigate, onOpenCour
           <div className="lr-catalog-header">
             <div className="lr-page-title">
               {layout === 'grid' ? <CatalogHeroTitle split={variant === 3} /> : <h1 id="catalog-title">Готовимся к ЕГЭ и ОГЭ — <span className="lr-name-highlight">вместе.</span></h1>}
+              {layout === 'grid' && <p>Видеоразборы заданий, вэбинары и&nbsp;пробники с&nbsp;экспертами</p>}
             </div>
             {layout === 'list' && <VersionLink to="/catalog" onNavigate={onNavigate}><LayoutGrid size={16} aria-hidden="true" />Каталог плиткой</VersionLink>}
               {layout === 'list' && toolbar}

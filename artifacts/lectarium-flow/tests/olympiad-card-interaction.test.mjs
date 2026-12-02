@@ -27,8 +27,8 @@ test('the first three cards show the "Идёт" badge, the rest the "Награ�
   assert.match(screen, /const ongoing = i < 3;/);
   assert.match(screen, /ongoing \? 'Идёт' : 'Награждение'/);
   assert.match(screen, /lr-imp-olympiad-badge \$\{ongoing \? 'is-ongoing' : 'is-awarding'\}/);
-  assert.match(css, /\.lr-imp-olympiad-badge \{ position: absolute; top: var\(--imp-s-12\); right: var\(--imp-s-12\);[^}]*padding: var\(--imp-s-4\) var\(--imp-s-12\); border-radius: 8px; background: #ff6170; color: var\(--p-white\); font-size: 14px; font-style: normal; font-weight: 700; line-height: 20px; text-align: center;/);
-  assert.match(css, /\.lr-imp-olympiad-badge\.is-awarding \{ background: #634ad6; \}/);
+  assert.match(css, /\.lr-imp-olympiad-badge \{ position: absolute; top: var\(--imp-s-12\); right: var\(--imp-s-12\);[^}]*padding: var\(--imp-s-4\) var\(--imp-s-12\); border-radius: 8px; background: var\(--badge-info\); color: var\(--p-white\); font-size: 14px; font-style: normal; font-weight: 700; line-height: 20px; text-align: center;/);
+  assert.match(css, /\.lr-imp-olympiad-badge\.is-awarding \{ background: var\(--badge-award\); \}/);
   assert.doesNotMatch(css, /\.lr-imp-olympiad-badge[^}]*text-transform/);
 });
 

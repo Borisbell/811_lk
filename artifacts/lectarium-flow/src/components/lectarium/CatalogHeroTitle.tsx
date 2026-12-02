@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 
-const PHRASES = ['ЕГЭ 100', 'ОГЭ на 5'];
+const PHRASES = ['сдашь ЕГЭ на 100', 'сдашь ОГЭ на 5', 'поступишь'];
 
 /** Prototype typewriter, paused off-screen and cleaned up on navigation. */
 export function CatalogHeroTitle({ split = false }: { split?: boolean }) {
@@ -52,8 +52,8 @@ export function CatalogHeroTitle({ split = false }: { split?: boolean }) {
   }, []);
 
   return (
-    <h1 id="catalog-title" aria-label="Вместе идём к цели — ЕГЭ 100 / ОГЭ на 5">
-      <span className="lr-catalog-title-lead">Вместе идём{split ? <><br />{' '}</> : ' '}к&nbsp;цели —</span>
+    <h1 id="catalog-title" aria-label="Онлайн-курсы, с которыми точно сдашь ЕГЭ на 100, сдашь ОГЭ на 5, поступишь">
+      <span className="lr-catalog-title-lead">Онлайн-курсы,{split ? <><br />{' '}</> : ' '}с&nbsp;которыми точно</span>
       <span className="lr-catalog-typewriter" aria-hidden="true">
         {PHRASES.map(phrase => <span className="lr-catalog-typewriter-size" key={phrase}>{phrase}</span>)}
         <span className="lr-catalog-typewriter-text">{text}</span>

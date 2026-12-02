@@ -87,6 +87,7 @@
 }
 .lr-catalog-shell .lr-catalog-hero--stage .lr-catalog-header .lr-page-title h1 { display: flex; flex-direction: column; align-items: center; gap: 12px; margin: 0 auto; font-size: clamp(28px, 11.5cqw, 72px); line-height: 1; letter-spacing: 0; text-align: center; }
 .lr-catalog-title-lead { display: block; white-space: nowrap; }
+.lr-catalog-hero--stage .lr-page-title p { margin: 24px 0 0; max-width: none; }
 .lr-catalog-typewriter { display: inline-grid; padding: .05em .14em .09em; background: var(--button-brand-background); color: var(--button-brand-content); line-height: .94; text-align: left; white-space: nowrap; }
 .lr-catalog-typewriter > span { grid-area: 1 / 1; }
 .lr-catalog-typewriter-size { visibility: hidden; pointer-events: none; padding-right: .135em; }
