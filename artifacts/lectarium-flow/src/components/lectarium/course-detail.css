@@ -370,3 +370,41 @@
 @media (prefers-reduced-motion: reduce) {
   .cd-hero-sticker { animation: none; }
 }
+/* Compact course hero: reduce spacing and illustration height by about 15%. */
+.cd-hero { min-height:498px; }
+.cd-hero-copy { padding:44px var(--cd-hero-padding); }
+.cd-hero h1 { margin-block:20px; }
+.cd-hero-copy p { margin-bottom:24px; }
+@media(min-width:1101px) {
+  .cd-hero-photo { width:639px; }
+  .cd-hero-photo.is-composite { width:44.2%; }
+  .cd-hero.is-captioned .cd-hero-photo.is-composite { bottom:80px; height:calc(85% - 109px); }
+}
+@media(max-width:1100px) {
+  .cd-page { --cd-hero-photo-height:289px; }
+  .cd-hero-copy { padding:28px var(--cd-hero-padding) calc(var(--cd-hero-photo-height) + 16px); }
+  .cd-hero.is-captioned .cd-hero-copy { padding-bottom:calc(var(--cd-hero-photo-height) + 80px + 16px); }
+  .cd-hero.is-captioned .cd-hero-photo.is-composite { bottom:80px; }
+}
+/* Further compact the hero while keeping statistics clear of the CTA. */
+.cd-hero { min-height:448px; }
+.cd-hero-copy { padding-top:28px; padding-bottom:32px; }
+.cd-hero h1 { margin-block:16px; }
+.cd-hero-copy p { margin-bottom:12px; }
+.cd-stats { margin-top:-42px; min-height:104px; padding-block:16px; }
+.cd-stats-reference strong { font-size:48px; line-height:1.05; }
+.cd-stats-reference > div > span { font-size:14px; line-height:20px; }
+@media(min-width:1101px) {
+  .cd-hero-photo { width:575px; }
+  .cd-hero-photo.is-composite { width:40%; }
+  .cd-hero.is-captioned .cd-hero-photo.is-composite { height:calc(76.5% - 98px); bottom:72px; }
+}
+@media(max-width:1100px) {
+  .cd-page { --cd-hero-photo-height:260px; }
+  .cd-hero-copy { padding-bottom:calc(var(--cd-hero-photo-height) + 16px); }
+  .cd-hero.is-captioned .cd-hero-copy { padding-bottom:calc(var(--cd-hero-photo-height) + 72px + 16px); }
+  .cd-hero.is-captioned .cd-hero-photo.is-composite { bottom:72px; }
+}
+@media(max-width:640px) {
+  .cd-stats-reference strong { font-size:40px; }
+}
