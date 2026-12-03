@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState, type KeyboardEvent } from 'react';
 import { CatalogHeroTitle } from './CatalogHeroTitle';
 import './catalog-media-hero.css';
-import { Plus, Minus, ZoomIn, ZoomOut, RotateCcw, ExternalLink } from 'lucide-react';
+import { ZoomIn, ZoomOut, RotateCcw, ExternalLink } from 'lucide-react';
 
 const tabs = ['Видео с теорией', 'Практические вебинары', 'Пробники'];
 const steps = [
@@ -52,9 +52,7 @@ export function CatalogMediaHero() {
           <span className="catalog-step-number">{String(index + 1).padStart(2, '0')}</span>
           <span className="catalog-step-copy">
             <span className="catalog-step-title">{tabs[index]}</span>
-            <span className="catalog-step-details" aria-hidden={active !== index}><span className="catalog-step-note">{step.note}</span></span>
           </span>
-          {active === index ? <Minus className="catalog-step-icon" size={20} aria-hidden="true" /> : <Plus className="catalog-step-icon" size={20} aria-hidden="true" />}
         </button>)}
       </div>
       <div className="catalog-media-view">
