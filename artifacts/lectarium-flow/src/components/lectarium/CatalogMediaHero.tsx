@@ -51,7 +51,7 @@ export function CatalogMediaHero() {
           {active === index && <span key={`${active}-${paused}`} className="catalog-media-progress" style={{ animationPlayState: paused || hidden ? 'paused' : 'running' }} aria-hidden="true" />}
           <span className="catalog-step-number">{String(index + 1).padStart(2, '0')}</span>
           <span className="catalog-step-copy">
-            <span className="catalog-step-title">{step.title}</span>
+            <span className="catalog-step-title">{tabs[index]}</span>
             <span className="catalog-step-details" aria-hidden={active !== index}><span className="catalog-step-note">{step.note}</span></span>
           </span>
           {active === index ? <Minus className="catalog-step-icon" size={20} aria-hidden="true" /> : <Plus className="catalog-step-icon" size={20} aria-hidden="true" />}
