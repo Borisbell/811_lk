@@ -8,8 +8,9 @@ import { Chip, ChipGroup, Checkbox } from '@uchi/ui-kit';
 import { CheckboxItem as DropdownCheckboxItem } from '@radix-ui/react-dropdown-menu';
 import type { MouseEvent, ReactNode } from 'react';
 import './catalog-grid.css';
-import { CatalogHeroTitle } from './CatalogHeroTitle';
-import { CatalogExplainer } from './CatalogExplainer';
+
+
+import { CatalogMediaHero } from './CatalogMediaHero';
 import { SubjectIcon } from './SubjectIcon';
 import { AppShell } from './AppShell';
 import { CourseCard } from './CourseCard';
@@ -54,7 +55,7 @@ export function CatalogScreen({ offers, purchases, grade, onNavigate, onOpenCour
   const previewTrigger = useRef<HTMLElement | null>(null);
   const search = useSearch();
   // Previous three-variant comparison is preserved in tag courses-three-variants-d8073a4.
-  const variant = 3;
+
   const [, setLocation] = useLocation();
   // Presentation-only preview stage; never touches purchases or stored state.
   const stage = parseCatalogStage(search);
@@ -144,39 +145,8 @@ export function CatalogScreen({ offers, purchases, grade, onNavigate, onOpenCour
             {toolbar}
           </section>
         </>}
-        {stage === 'before' && <section data-variant={variant} className={`lr-catalog-hero${layout === 'grid' ? ' lr-catalog-hero--stage' : ''}`} aria-labelledby="catalog-title">
-          {layout === 'grid' && variant === 3 && <>
-            <div className="lr-variant-glows" aria-hidden="true">
-              {['glow-purple', 'glow-green'].map(name => <img key={name} className={`lr-variant-${name}`} src={`${IMG}catalog-intro/${name}.svg`} alt="" />)}
-            </div>
-            <div className="lr-variant-art" aria-hidden="true">
-              {['girl', 'boy', 'fire', 'heart', 'rocket'].map(name => <img key={name} className={`lr-variant-${name}`} src={`${IMG}catalog-intro/${name}.png`} alt="" />)}
-            </div>
-          </>}
-          {layout === 'grid' && <div className="lr-hero-side lr-hero-side--left" aria-hidden="true">
-            <div className="lr-hero-illustration">
-            <img className="lr-hero-person" src={IMG+'catalog-hero-girl.webp'} srcSet={IMG+'catalog-hero-girl-320.webp 320w, '+IMG+'catalog-hero-girl.webp 593w'}
-              sizes="(max-width: 900px) 120px, 300px" width={593} height={612} alt="" loading="eager" decoding="async" />
-            <img className="lr-hero-sticker lr-hero-sticker--fire" src={IMG+'catalog-hero-fire.webp'} width={226} height={226} alt="" loading="eager" decoding="async" />
-            </div>
-          </div>}
-          <div className="lr-catalog-header">
-            <div className="lr-page-title">
-              {layout === 'grid' ? <CatalogHeroTitle split={variant === 3} /> : <h1 id="catalog-title">Готовимся к ЕГЭ и ОГЭ — <span className="lr-name-highlight">вместе.</span></h1>}
-              {layout === 'grid' && <p>Видеоразборы заданий, вэбинары и&nbsp;пробники с&nbsp;экспертами</p>}
-            </div>
-            {layout === 'list' && <VersionLink to="/catalog" onNavigate={onNavigate}><LayoutGrid size={16} aria-hidden="true" />Каталог плиткой</VersionLink>}
-              {layout === 'list' && toolbar}
-          </div>
-          {layout === 'grid' && <CatalogExplainer variant={variant} />}
-          {layout === 'grid' && <div className="lr-hero-side lr-hero-side--right" aria-hidden="true">
-            <div className="lr-hero-illustration">
-            <img className="lr-hero-person" src={IMG+'catalog-hero-boy.webp'} srcSet={IMG+'catalog-hero-boy-320.webp 320w, '+IMG+'catalog-hero-boy.webp 608w'}
-              sizes="(max-width: 900px) 120px, 300px" width={608} height={581} alt="" loading="eager" decoding="async" />
-            <img className="lr-hero-sticker lr-hero-sticker--heart" src={IMG+'catalog-hero-heart.webp'} width={226} height={226} alt="" loading="eager" decoding="async" />
-            </div>
-          </div>}
-        </section>}
+        {stage === 'before' && layout === 'grid' && <CatalogMediaHero />}
+        {stage === 'before' && layout === 'list' && <section className="lr-catalog-hero"><div className="lr-catalog-header"><h1 id="catalog-title">Готовимся к ЕГЭ и ОГЭ — вместе.</h1><VersionLink to="/catalog" onNavigate={onNavigate}><LayoutGrid size={16} />Каталог плиткой</VersionLink>{toolbar}</div></section>}
         {stage === 'before' && layout === 'grid' && toolbar}
         {layout === 'grid' ? (
           <div className="lr-catalog-grid-body">
