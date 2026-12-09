@@ -60,26 +60,23 @@ export function CatalogMediaHero() {
     {variant === 3 ? <CatalogCalendarDemo /> : <div className="catalog-demo-band" data-collapsed={variant === 1 && collapsed}>
     <div className="catalog-demo-collapse" id="catalog-demo-content" inert={variant === 1 && collapsed}>
     <div className="catalog-media-demo" data-active-tab={active}>
-      <div className="catalog-media-tabs" role="tablist" aria-label="Как проходит обучение" aria-orientation={variant === 2 ? 'horizontal' : 'vertical'}>
+      {variant === 1 && <div className="catalog-media-tabs" role="tablist" aria-label="Как проходит обучение" aria-orientation="vertical">
         {steps.map((step, index) => <button key={step.label} ref={node => { refs.current[index] = node; }} type="button" role="tab" id={`catalog-media-tab-${index}`} aria-selected={active === index} aria-controls="catalog-media-panel" tabIndex={active === index ? 0 : -1} onClick={() => select(index)} onKeyDown={event => keyboard(event, index)}>
-          {active === index && <span key={`${active}-${paused}`} className="catalog-media-progress" style={{ animationPlayState: paused || hidden ? 'paused' : 'running', ...(variant === 2 && paused ? { animation: 'none', transform: 'scaleX(1)' } : {}) }} aria-hidden="true" />}
+          {active === index && <span key={`${active}-${paused}`} className="catalog-media-progress" style={{ animationPlayState: paused || hidden ? 'paused' : 'running' }} aria-hidden="true" />}
           <span className="catalog-step-number">{String(index + 1).padStart(2, '0')}</span>
           <span className="catalog-step-copy">
             <span className="catalog-step-title">{tabs[index]}</span>
           </span>
         </button>)}
-      </div>
+      </div>}
       <div className="catalog-media-view" style={{ aspectRatio: videoRatio, '--catalog-video-ratio': videoRatio } as React.CSSProperties}>
-      <div className="catalog-media-panel" id="catalog-media-panel" role="tabpanel" aria-labelledby={`catalog-media-tab-${active}`} onPointerDownCapture={() => setPaused(true)} onFocusCapture={() => setPaused(true)}>
+      <div className="catalog-media-panel" id="catalog-media-panel" role={variant === 1 ? 'tabpanel' : 'region'} aria-labelledby={variant === 1 ? `catalog-media-tab-${active}` : 'catalog-video-caption'} onPointerDownCapture={() => setPaused(true)} onFocusCapture={() => setPaused(true)}>
         <video ref={mainVideo} key={active} autoPlay muted loop playsInline preload="metadata" onLoadedMetadata={event => {
           const video = event.currentTarget;
           if (video.videoWidth && video.videoHeight) setVideoRatio(video.videoWidth / video.videoHeight);
-        }} src={`${base}media/catalog/${videos[active]}`} aria-label={tabs[active]} />
+        }} src={`${base}media/catalog/${variant === 2 && active === 2 ? 'exam-window-demo-2.mp4' : videos[active]}`} aria-label={tabs[active]} />
       </div>
-      {variant === 2 && <>
-        <img className="catalog-player-fire" src={`${base}images/catalog-intro/fire.png`} alt="" aria-hidden="true" />
-        <img className="catalog-player-heart" src={`${base}images/catalog-intro/heart.png`} alt="" aria-hidden="true" />
-      </>}
+      {variant === 2 && <span className="catalog-video-caption" data-video={active} id="catalog-video-caption" key={`caption-${active}`}>{active === 1 ? <span>Практические<br />вебинары</span> : tabs[active]}</span>}
       </div>
     </div>
     </div>
