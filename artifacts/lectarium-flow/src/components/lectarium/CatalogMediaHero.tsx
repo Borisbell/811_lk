@@ -1,7 +1,8 @@
 import { useEffect, useRef, useState, type KeyboardEvent } from 'react';
 import { CatalogHeroTitle } from './CatalogHeroTitle';
 import './catalog-media-hero.css';
-import { ZoomIn, ZoomOut, RotateCcw, ExternalLink } from 'lucide-react';
+import { useLocation, useSearch } from 'wouter';
+import { CatalogCalendarDemo } from './CatalogCalendarDemo';
 
 const tabs = ['Видео с теорией', 'Практические вебинары', 'Пробники'];
 const steps = [
@@ -10,11 +11,18 @@ const steps = [
   { label: 'Пробники', title: 'Проверяй себя на пробниках', description: 'Тренируйся в формате экзамена и понимай, какие темы стоит подтянуть', note: 'Результаты и разбор ошибок', timing: 'Каждый месяц' },
 ];
 const base = import.meta.env.BASE_URL;
+const videos = ['mini-lesson.mp4', 'webinar-big-head.mp4', 'exam-window-demo.mp4'];
 
 export function CatalogMediaHero() {
   const [active, setActive] = useState(0);
   const [paused, setPaused] = useState(false);
-  const [pdfZoom, setPdfZoom] = useState(1);
+  const [collapsed, setCollapsed] = useState(false);
+  const mainVideo = useRef<HTMLVideoElement>(null);
+  const [videoRatio, setVideoRatio] = useState(16 / 9);
+  const search = useSearch();
+  const [, setLocation] = useLocation();
+  const variantParam = new URLSearchParams(search).get('variant');
+  const variant = variantParam === '3' ? 3 : variantParam === '2' ? 2 : 1;
   const [hidden, setHidden] = useState(document.hidden);
   const refs = useRef<Array<HTMLButtonElement | null>>([]);
   useEffect(() => {
@@ -23,54 +31,67 @@ export function CatalogMediaHero() {
     return () => document.removeEventListener('visibilitychange', sync);
   }, []);
   useEffect(() => {
-    if (paused || hidden) return;
+    if (paused || hidden || variant === 3 || (variant === 1 && collapsed)) return;
     const timer = window.setTimeout(() => setActive(value => (value + 1) % tabs.length), 4000);
     return () => window.clearTimeout(timer);
-  }, [active, paused, hidden]);
+  }, [active, paused, hidden, variant, collapsed]);
+  useEffect(() => {
+    if (variant === 1 && collapsed) mainVideo.current?.pause();
+    else if (!hidden) mainVideo.current?.play().catch(() => {});
+  }, [collapsed, variant, hidden]);
   function select(index: number) { setActive(index); setPaused(true); }
   function keyboard(event: KeyboardEvent, index: number) {
-    const next = event.key === 'ArrowDown' ? (index + 1) % 3 : event.key === 'ArrowUp' ? (index + 2) % 3 : event.key === 'Home' ? 0 : event.key === 'End' ? 2 : -1;
+    const next = event.key === (variant === 2 ? 'ArrowRight' : 'ArrowDown') ? (index + 1) % 3 : event.key === (variant === 2 ? 'ArrowLeft' : 'ArrowUp') ? (index + 2) % 3 : event.key === 'Home' ? 0 : event.key === 'End' ? 2 : -1;
     if (next < 0) return;
     event.preventDefault(); select(next); refs.current[next]?.focus();
   }
-  return <section className="catalog-media-hero" aria-labelledby="catalog-title">
+  return <section className="catalog-media-hero" data-catalog-version={variant} aria-labelledby="catalog-title">
     <div className="catalog-media-heading">
       <div className="catalog-media-stickers is-left" aria-hidden="true">
         <img className="person" src={`${base}images/catalog-intro/girl.png`} alt="" />
         <img className="accent" src={`${base}images/catalog-intro/fire.png`} alt="" />
       </div>
-      <CatalogHeroTitle />
+      <CatalogHeroTitle split={variant !== 1} />
       <div className="catalog-media-stickers is-right" aria-hidden="true">
         <img className="person" src={`${base}images/catalog-intro/boy.png`} alt="" />
         <img className="accent" src={`${base}images/catalog-intro/heart.png`} alt="" />
       </div>
     </div>
+    {variant === 3 ? <CatalogCalendarDemo /> : <div className="catalog-demo-band" data-collapsed={variant === 1 && collapsed}>
+    <div className="catalog-demo-collapse" id="catalog-demo-content" inert={variant === 1 && collapsed}>
     <div className="catalog-media-demo" data-active-tab={active}>
-      <div className="catalog-media-tabs" role="tablist" aria-label="Как проходит обучение" aria-orientation="vertical">
+      <div className="catalog-media-tabs" role="tablist" aria-label="Как проходит обучение" aria-orientation={variant === 2 ? 'horizontal' : 'vertical'}>
         {steps.map((step, index) => <button key={step.label} ref={node => { refs.current[index] = node; }} type="button" role="tab" id={`catalog-media-tab-${index}`} aria-selected={active === index} aria-controls="catalog-media-panel" tabIndex={active === index ? 0 : -1} onClick={() => select(index)} onKeyDown={event => keyboard(event, index)}>
-          {active === index && <span key={`${active}-${paused}`} className="catalog-media-progress" style={{ animationPlayState: paused || hidden ? 'paused' : 'running' }} aria-hidden="true" />}
+          {active === index && <span key={`${active}-${paused}`} className="catalog-media-progress" style={{ animationPlayState: paused || hidden ? 'paused' : 'running', ...(variant === 2 && paused ? { animation: 'none', transform: 'scaleX(1)' } : {}) }} aria-hidden="true" />}
           <span className="catalog-step-number">{String(index + 1).padStart(2, '0')}</span>
           <span className="catalog-step-copy">
             <span className="catalog-step-title">{tabs[index]}</span>
           </span>
         </button>)}
       </div>
-      <div className="catalog-media-view">
+      <div className="catalog-media-view" style={{ aspectRatio: videoRatio, '--catalog-video-ratio': videoRatio } as React.CSSProperties}>
       <div className="catalog-media-panel" id="catalog-media-panel" role="tabpanel" aria-labelledby={`catalog-media-tab-${active}`} onPointerDownCapture={() => setPaused(true)} onFocusCapture={() => setPaused(true)}>
-        {active < 2 ? <video key={active} controls autoPlay muted playsInline preload="metadata" src={`${base}media/catalog/${active === 0 ? 'theory' : 'webinar'}.mp4`} aria-label={tabs[active]} /> : <div className="catalog-pdf-preview">
-          <div className="catalog-pdf-tools" role="toolbar" aria-label="Масштаб пробника">
-            <button type="button" aria-label="Уменьшить" disabled={pdfZoom <= 1} onClick={() => setPdfZoom(value => Math.max(1, value - .25))}><ZoomOut size={20} /></button>
-            <output aria-live="polite">{Math.round(pdfZoom * 100)}%</output>
-            <button type="button" aria-label="Увеличить" disabled={pdfZoom >= 4} onClick={() => setPdfZoom(value => Math.min(4, value + .25))}><ZoomIn size={20} /></button>
-            <button type="button" aria-label="Сбросить масштаб" onClick={() => setPdfZoom(1)}><RotateCcw size={18} /></button>
-            <a href={`${base}media/catalog/mock-exam.pdf`} target="_blank" rel="noreferrer" aria-label="Открыть полный PDF в новой вкладке"><ExternalLink size={18} /><span>Полный PDF</span></a>
-          </div>
-          <div className="catalog-pdf-scroll" tabIndex={0} role="region" aria-label="Первая страница пробника. Прокручивайте для просмотра увеличенной страницы">
-            <img className="catalog-media-pdf-page" style={{ width: `${pdfZoom * 100}%` }} src={`${base}media/catalog/mock-exam-page-1.png`} alt="Первая страница пробника ЕГЭ по русскому языку" />
-          </div>
-        </div>}
+        <video ref={mainVideo} key={active} autoPlay muted loop playsInline preload="metadata" onLoadedMetadata={event => {
+          const video = event.currentTarget;
+          if (video.videoWidth && video.videoHeight) setVideoRatio(video.videoWidth / video.videoHeight);
+        }} src={`${base}media/catalog/${videos[active]}`} aria-label={tabs[active]} />
       </div>
+      {variant === 2 && <>
+        <img className="catalog-player-fire" src={`${base}images/catalog-intro/fire.png`} alt="" aria-hidden="true" />
+        <img className="catalog-player-heart" src={`${base}images/catalog-intro/heart.png`} alt="" aria-hidden="true" />
+      </>}
       </div>
+    </div>
+    </div>
+    {variant === 1 && <button className="catalog-demo-toggle" type="button" aria-expanded={!collapsed} aria-controls="catalog-demo-content" onClick={() => setCollapsed(value => !value)}>{collapsed ? 'Показать' : 'Скрыть'}</button>}
+    </div>
+    }
+    <div className="catalog-version-switch" role="group" aria-label="Версия страницы курсов">
+      {[1, 2, 3].map(value => <button key={value} type="button" aria-pressed={variant === value} onClick={() => {
+        const params = new URLSearchParams(search);
+        params.set('variant', String(value));
+        setLocation(`/catalog?${params}`, { replace: true });
+      }}>{value}</button>)}
     </div>
   </section>;
 }
