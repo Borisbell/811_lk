@@ -18,6 +18,7 @@ export function CatalogCalendarDemo() {
   const video = useRef<HTMLVideoElement>(null);
   const preparing = useRef(true);
   const lesson = lessons[index];
+  const selectionVisible = phase === 'click' || phase === 'play';
   useEffect(() => {
     const sync = () => setHidden(document.hidden);
     document.addEventListener('visibilitychange', sync);
@@ -76,7 +77,7 @@ export function CatalogCalendarDemo() {
           const entry = lessons.findIndex(item => item.row === row);
           return <div className="catalog-calendar-row" key={row}>
             <span className="catalog-calendar-time">{String(14 + row % 7).padStart(2, '0')}:00</span>
-            {entry >= 0 ? <button ref={node => { targets.current[entry] = node; }} type="button" className={`catalog-calendar-slot is-lesson${index === entry ? ' is-selected' : ''}`} onClick={() => setGoal({ index: entry, manual: true })} aria-pressed={index === entry}>{lessons[entry].title}</button> : <div className="catalog-calendar-slot" aria-hidden="true" />}
+            {entry >= 0 ? <button ref={node => { targets.current[entry] = node; }} type="button" className={`catalog-calendar-slot is-lesson${index === entry && selectionVisible ? ' is-selected' : ''}`} onClick={() => setGoal({ index: entry, manual: true })} aria-pressed={index === entry && selectionVisible}>{lessons[entry].title}</button> : <div className="catalog-calendar-slot" aria-hidden="true" />}
           </div>;
         })}
       </div>
@@ -85,7 +86,9 @@ export function CatalogCalendarDemo() {
     <div className="catalog-calendar-video">
       <video ref={video} key={index} src={`${base}media/catalog/${lesson.file}`} muted playsInline preload="auto" onLoadedMetadata={event => { event.currentTarget.playbackRate = index === 2 ? 1.25 : 1; }} onTimeUpdate={event => {
         const player = event.currentTarget;
-        if (player.duration - player.currentTime <= 2.6 * player.playbackRate) prepareNext();
+        // The click occurs 1.4 seconds into preparation; show 70% of each clip.
+        const displaySeconds = player.duration / player.playbackRate * .7;
+        if (player.currentTime / player.playbackRate >= Math.max(.25, displaySeconds - 1.4)) prepareNext();
       }} onEnded={prepareNext} aria-label={lesson.title} />
     </div>
     <img className="catalog-calendar-fire" src={`${base}images/catalog-intro/fire.png`} alt="" aria-hidden="true" />

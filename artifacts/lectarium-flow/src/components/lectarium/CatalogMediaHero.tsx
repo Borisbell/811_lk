@@ -22,7 +22,7 @@ export function CatalogMediaHero() {
   const search = useSearch();
   const [, setLocation] = useLocation();
   const variantParam = new URLSearchParams(search).get('variant');
-  const variant = variantParam === '3' ? 3 : variantParam === '2' ? 2 : 1;
+  const variant = variantParam === '4' ? 4 : variantParam === '3' ? 3 : variantParam === '2' ? 2 : 1;
   const [hidden, setHidden] = useState(document.hidden);
   const refs = useRef<Array<HTMLButtonElement | null>>([]);
   useEffect(() => {
@@ -31,7 +31,7 @@ export function CatalogMediaHero() {
     return () => document.removeEventListener('visibilitychange', sync);
   }, []);
   useEffect(() => {
-    if (paused || hidden || variant === 3 || (variant === 1 && collapsed)) return;
+    if (paused || hidden || variant === 4 || (variant === 1 && collapsed)) return;
     const timer = window.setTimeout(() => setActive(value => (value + 1) % tabs.length), 4000);
     return () => window.clearTimeout(timer);
   }, [active, paused, hidden, variant, collapsed]);
@@ -57,10 +57,10 @@ export function CatalogMediaHero() {
         <img className="accent" src={`${base}images/catalog-intro/heart.png`} alt="" />
       </div>
     </div>
-    {variant === 3 ? <CatalogCalendarDemo /> : <div className="catalog-demo-band" data-collapsed={variant === 1 && collapsed}>
+    {variant === 4 ? <CatalogCalendarDemo /> : <div className="catalog-demo-band" data-collapsed={variant === 1 && collapsed}>
     <div className="catalog-demo-collapse" id="catalog-demo-content" inert={variant === 1 && collapsed}>
     <div className="catalog-media-demo" data-active-tab={active}>
-      {variant === 1 && <div className="catalog-media-tabs" role="tablist" aria-label="Как проходит обучение" aria-orientation="vertical">
+      {(variant === 1 || variant === 2) && <div className="catalog-media-tabs" role="tablist" aria-label="Как проходит обучение" aria-orientation={variant === 2 ? 'horizontal' : 'vertical'}>
         {steps.map((step, index) => <button key={step.label} ref={node => { refs.current[index] = node; }} type="button" role="tab" id={`catalog-media-tab-${index}`} aria-selected={active === index} aria-controls="catalog-media-panel" tabIndex={active === index ? 0 : -1} onClick={() => select(index)} onKeyDown={event => keyboard(event, index)}>
           {active === index && <span key={`${active}-${paused}`} className="catalog-media-progress" style={{ animationPlayState: paused || hidden ? 'paused' : 'running' }} aria-hidden="true" />}
           <span className="catalog-step-number">{String(index + 1).padStart(2, '0')}</span>
@@ -70,13 +70,17 @@ export function CatalogMediaHero() {
         </button>)}
       </div>}
       <div className="catalog-media-view" style={{ aspectRatio: videoRatio, '--catalog-video-ratio': videoRatio } as React.CSSProperties}>
-      <div className="catalog-media-panel" id="catalog-media-panel" role={variant === 1 ? 'tabpanel' : 'region'} aria-labelledby={variant === 1 ? `catalog-media-tab-${active}` : 'catalog-video-caption'} onPointerDownCapture={() => setPaused(true)} onFocusCapture={() => setPaused(true)}>
+      <div className="catalog-media-panel" id="catalog-media-panel" role={variant !== 3 ? 'tabpanel' : 'region'} aria-labelledby={variant !== 3 ? `catalog-media-tab-${active}` : 'catalog-video-caption'} onPointerDownCapture={() => setPaused(true)} onFocusCapture={() => setPaused(true)}>
         <video ref={mainVideo} key={active} autoPlay muted loop playsInline preload="metadata" onLoadedMetadata={event => {
           const video = event.currentTarget;
           if (video.videoWidth && video.videoHeight) setVideoRatio(video.videoWidth / video.videoHeight);
-        }} src={`${base}media/catalog/${variant === 2 && active === 2 ? 'exam-window-demo-2.mp4' : videos[active]}`} aria-label={tabs[active]} />
+        }} src={`${base}media/catalog/${variant === 3 && active === 2 ? 'exam-window-demo-2.mp4' : videos[active]}`} aria-label={tabs[active]} />
       </div>
-      {variant === 2 && <span className="catalog-video-caption" data-video={active} id="catalog-video-caption" key={`caption-${active}`}>{active === 1 ? <span>Практические<br />вебинары</span> : tabs[active]}</span>}
+      {variant === 3 && <span className="catalog-video-caption" data-video={active} id="catalog-video-caption" key={`caption-${active}`}>{active === 1 ? <span>Практические<br />вебинары</span> : tabs[active]}</span>}
+      {variant === 2 && <>
+        <img className="catalog-player-fire" src={`${base}images/catalog-intro/fire.png`} alt="" aria-hidden="true" />
+        <img className="catalog-player-heart" src={`${base}images/catalog-intro/heart.png`} alt="" aria-hidden="true" />
+      </>}
       </div>
     </div>
     </div>
@@ -84,7 +88,7 @@ export function CatalogMediaHero() {
     </div>
     }
     <div className="catalog-version-switch" role="group" aria-label="Версия страницы курсов">
-      {[1, 2, 3].map(value => <button key={value} type="button" aria-pressed={variant === value} onClick={() => {
+      {[1, 2, 3, 4].map(value => <button key={value} type="button" aria-pressed={variant === value} onClick={() => {
         const params = new URLSearchParams(search);
         params.set('variant', String(value));
         setLocation(`/catalog?${params}`, { replace: true });
