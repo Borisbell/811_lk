@@ -108,3 +108,6 @@
   .calendar-label-full { display:none; }
   .calendar-label-mobile { display:inline; }
 }
+@media(max-width:800px) {
+  [data-catalog-version="4"] .catalog-media-heading .catalog-static-title { font-size:clamp(40px,6.5vw,88px); gap:6px; }
+}

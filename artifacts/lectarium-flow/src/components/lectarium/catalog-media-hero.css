@@ -308,3 +308,4 @@
   [data-catalog-version="3"] .catalog-video-caption::before,.catalog-video-caption-text { animation:none; opacity:1; transform:none; }
 }
 [data-catalog-version="3"] .catalog-video-caption::before { background:#fd5c57; }
+.catalog-version-switch { display:none; }
