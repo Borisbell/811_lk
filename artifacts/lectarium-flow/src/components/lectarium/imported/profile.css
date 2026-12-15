@@ -77,3 +77,6 @@
   .lr-imp-profile-night .lr-imp-purchases-summary { align-items: flex-start; }
   .lr-imp-profile-night .lr-imp-real-purchase, .lr-imp-profile-night .lr-imp-real-purchase > * { min-width: 0; max-width: 100%; }
 }
+.lr-imp-profile-heading { display:flex; align-items:center; justify-content:space-between; gap:16px; }
+.lr-imp-profile-heading .lr-imp-h1 { margin:0; }
+.lr-parent-icon { filter:brightness(0) invert(1); }

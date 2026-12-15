@@ -83,7 +83,10 @@ export function ImportedProfileScreen({ profile, purchases, offers, onNavigate, 
     <AppShell active="profile" onNavigate={onNavigate} imported="night">
       <div className="lr-imported lr-imp-profile lr-imp-profile-night" data-testid="page-profile">
         <div className="lr-imp-page lr-imp-profile-page">
-          <h1 className="lr-imp-h1">Профиль</h1>
+          <div className="lr-imp-profile-heading">
+            <h1 className="lr-imp-h1">Профиль</h1>
+            <ImpButton variant="brand" size="medium" data-testid="button-logout" onClick={() => onNavigate('/logout')} text="Выйти" iconLeft={<LogOut size={16} aria-hidden="true" />} />
+          </div>
 
           <section className="lr-imp-profile-panel" id="personal" tabIndex={-1} aria-labelledby="h-personal">
             <Surface className="lr-imp-profile-surface">
@@ -99,7 +102,7 @@ export function ImportedProfileScreen({ profile, purchases, offers, onNavigate, 
               <div><dt>ID</dt><dd className="lr-imp-muted" data-testid="text-profile-id">Не присвоен</dd></div>
             </dl>
             <div className="lr-imp-personal-actions">
-              <ImpButton variant="primary" size="medium" data-testid="button-logout" onClick={() => onNavigate('/logout')} text="Выйти" iconLeft={<LogOut size={16} aria-hidden="true" />} />
+              <ImpButton variant="primary" size="medium" data-testid="button-parent" text="Родителю" iconLeft={<img className="lr-parent-icon" src={`${import.meta.env.BASE_URL}images/profile-parent-statistic.svg`} width={24} height={24} alt="" aria-hidden="true" />} />
             </div>
             </Surface>
           </section>

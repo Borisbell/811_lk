@@ -60,3 +60,51 @@
 .catalog-calendar-heart { bottom:auto; top:-25px; }
 @media(max-width:800px) { [data-phase="search"] .catalog-calendar-cursor { left:65px; top:110px; } }
 @media(prefers-reduced-motion:reduce) { .catalog-calendar-track { transition:none; filter:none!important; } }
+/* Hide the calendar time gutter; the cursor studies two points on the video. */
+.catalog-calendar-time { display:none; }
+.catalog-calendar-row { grid-template-columns:minmax(0,1fr); padding-left:20px; padding-right:4px; }
+[data-phase="play"] .catalog-calendar-cursor { animation-name:calendar-cursor-study; animation-timing-function:ease-in-out; animation-fill-mode:both; }
+@keyframes calendar-cursor-study {
+  0% { left:135px; top:125px; }
+  22%,48% { left:55%; top:65px; }
+  72%,100% { left:80%; top:165px; }
+}
+@media(max-width:800px) { .catalog-calendar-row { grid-template-columns:minmax(0,1fr); padding-left:4px; } }
+@media(prefers-reduced-motion:reduce) { [data-phase="play"] .catalog-calendar-cursor { animation:none; } }
+/* One persistent cursor position transitions smoothly between all phases. */
+.catalog-calendar-demo .catalog-calendar-cursor { animation:none; transition:left .65s ease-in-out,top .65s ease-in-out,scale .2s ease; }
+[data-catalog-version="4"] .catalog-media-heading .catalog-static-title { font-size:64px; line-height:60px; gap:16px; }
+@media(max-width:1150px) and (min-width:801px) { [data-catalog-version="4"] .catalog-media-heading .catalog-static-title { font-size:clamp(38px,5vw,60px); line-height:1; } }
+@media(max-width:800px) { [data-catalog-version="4"] .catalog-media-heading .catalog-static-title { font-size:clamp(26px,5.5vw,40px); line-height:1.05; } }
+@media(prefers-reduced-motion:reduce) { .catalog-calendar-demo .catalog-calendar-cursor { transition:none; } }
+@media(max-width:800px) {
+  [data-catalog-version="4"] .catalog-media-heading { width:100%; align-self:stretch; justify-content:center; box-sizing:border-box; }
+  [data-catalog-version="4"] .catalog-media-heading .catalog-static-title { width:100%; align-items:center; text-align:center; }
+  [data-catalog-version="4"] .catalog-calendar-demo,
+  [data-catalog-version="4"] .catalog-calendar-scroll,
+  [data-catalog-version="4"] .catalog-calendar-video { height:154px; }
+}
+@media(max-width:800px) {
+  [data-catalog-version="4"] .catalog-calendar-video { border-radius:16px; }
+  [data-catalog-version="4"] .catalog-media-heading .catalog-static-title { font-size:clamp(30px,6.5vw,48px); gap:0; }
+}
+/* Mobile uses the complete desktop canvas, scaled uniformly to the content width. */
+.catalog-calendar-responsive { width:100%; min-width:0; }
+@media(max-width:800px) {
+  [data-catalog-version="4"] .catalog-calendar-demo { width:689px; height:262px; grid-template-columns:224px 450px; gap:15px; margin-top:0; }
+  [data-catalog-version="4"] .catalog-calendar-scroll,
+  [data-catalog-version="4"] .catalog-calendar-video { height:262px; }
+  [data-catalog-version="4"] .catalog-calendar-video { border-radius:32px; }
+  [data-catalog-version="4"] .catalog-calendar-row { grid-template-columns:minmax(0,1fr); gap:5px; padding-left:20px; padding-right:4px; }
+  [data-catalog-version="4"] .catalog-calendar-slot { font-size:14px; line-height:18px; }
+  [data-catalog-version="4"] .catalog-calendar-fire { width:74px; height:74px; left:20px; bottom:-20px; top:auto; }
+  [data-catalog-version="4"] .catalog-calendar-heart { width:96px; height:96px; right:-8px; top:-25px; bottom:auto; }
+  [data-catalog-version="4"] .catalog-calendar-cursor { scale:1; }
+  [data-catalog-version="4"] [data-phase="click"] .catalog-calendar-cursor { scale:.8; }
+}
+.calendar-label-mobile { display:none; }
+@media(max-width:800px) {
+  [data-catalog-version="4"] .catalog-calendar-slot { font-size:20px; line-height:24px; }
+  .calendar-label-full { display:none; }
+  .calendar-label-mobile { display:inline; }
+}

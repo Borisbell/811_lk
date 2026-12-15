@@ -51,7 +51,7 @@ export function CatalogMediaHero() {
         <img className="person" src={`${base}images/catalog-intro/girl.png`} alt="" />
         <img className="accent" src={`${base}images/catalog-intro/fire.png`} alt="" />
       </div>
-      <CatalogHeroTitle split={variant !== 1} />
+      {variant === 3 || variant === 4 ? <h1 id="catalog-title" className="catalog-static-title"><span>Онлайн-курсы,<br />которые помогут</span><span className="catalog-static-highlight">сдать ОГЭ на 5</span></h1> : <CatalogHeroTitle split={variant !== 1} />}
       <div className="catalog-media-stickers is-right" aria-hidden="true">
         <img className="person" src={`${base}images/catalog-intro/boy.png`} alt="" />
         <img className="accent" src={`${base}images/catalog-intro/heart.png`} alt="" />
@@ -76,7 +76,7 @@ export function CatalogMediaHero() {
           if (video.videoWidth && video.videoHeight) setVideoRatio(video.videoWidth / video.videoHeight);
         }} src={`${base}media/catalog/${variant === 3 && active === 2 ? 'exam-window-demo-2.mp4' : videos[active]}`} aria-label={tabs[active]} />
       </div>
-      {variant === 3 && <span className="catalog-video-caption" data-video={active} id="catalog-video-caption" key={`caption-${active}`}>{active === 1 ? <span>Практические<br />вебинары</span> : tabs[active]}</span>}
+      {variant === 3 && <span className="catalog-video-caption" data-video={active} id="catalog-video-caption" key={`caption-${active}`}><span className="catalog-video-caption-text">{active === 1 ? <>Практические<br />вебинары</> : tabs[active]}</span></span>}
       {variant === 2 && <>
         <img className="catalog-player-fire" src={`${base}images/catalog-intro/fire.png`} alt="" aria-hidden="true" />
         <img className="catalog-player-heart" src={`${base}images/catalog-intro/heart.png`} alt="" aria-hidden="true" />

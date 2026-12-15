@@ -276,3 +276,35 @@
 @media(max-width:800px) { .catalog-video-caption { right:-8px; } }
 [data-catalog-version="2"] .catalog-demo-band { width:100%; min-width:0; }
 [data-catalog-version="2"] .catalog-media-demo { box-sizing:border-box; }
+[data-catalog-version="3"] .catalog-media-heading .catalog-static-title { font-size:42px; line-height:1.08; gap:16px; }
+.catalog-static-title > span { display:block; }
+@media(max-width:800px) {
+  [data-catalog-version="3"] .catalog-media-heading .catalog-static-title { font-size:clamp(24px,5.5vw,36px); }
+}
+[data-catalog-version="3"] .catalog-media-heading .catalog-static-title { font-size:36px; }
+.catalog-static-title > span { white-space:nowrap; }
+@media(max-width:1100px) { [data-catalog-version="3"] .catalog-media-heading .catalog-static-title { font-size:32px; } }
+@media(max-width:800px) { [data-catalog-version="3"] .catalog-media-heading .catalog-static-title { font-size:clamp(20px,5.5vw,32px); } }
+/* Static hero typography and coral highlight from Figma 2190:4036. */
+.catalog-media-hero[data-catalog-version="3"] { grid-template-columns:max-content 457px; }
+[data-catalog-version="3"] .catalog-media-heading .catalog-static-title { font-size:64px; line-height:60px; gap:16px; }
+.catalog-static-highlight { background:#fd5c57; padding:0 6px; margin-left:-6px; }
+[data-catalog-version="3"] .catalog-video-caption { border-radius:2px; animation:catalog-video-slide-in .5s cubic-bezier(.2,.7,.2,1) both; }
+@media(max-width:1100px) and (min-width:801px) {
+  .catalog-media-hero[data-catalog-version="3"] { grid-template-columns:minmax(0,1.1fr) minmax(0,1fr); gap:40px; }
+  [data-catalog-version="3"] .catalog-media-heading .catalog-static-title { font-size:clamp(36px,4.4vw,48px); line-height:1; }
+}
+@media(max-width:800px) {
+  [data-catalog-version="3"] .catalog-media-heading .catalog-static-title { font-size:clamp(26px,5.5vw,40px); line-height:1.05; }
+}
+@media(prefers-reduced-motion:reduce) { [data-catalog-version="3"] .catalog-video-caption { animation:none; } }
+/* Reveal the caption background after the video transition, without moving text. */
+[data-catalog-version="3"] .catalog-video-caption { background:transparent; animation:none; isolation:isolate; overflow:visible; }
+[data-catalog-version="3"] .catalog-video-caption::before { content:''; position:absolute; inset:0; z-index:-1; border-radius:inherit; background:#6656f7; transform-origin:left center; animation:catalog-caption-background .35s cubic-bezier(.2,.7,.2,1) .25s both; }
+.catalog-video-caption-text { opacity:0; animation:catalog-caption-text .2s ease .4s both; }
+@keyframes catalog-caption-background { from { transform:scaleX(0); } to { transform:scaleX(1); } }
+@keyframes catalog-caption-text { from { opacity:0; } to { opacity:1; } }
+@media(prefers-reduced-motion:reduce) {
+  [data-catalog-version="3"] .catalog-video-caption::before,.catalog-video-caption-text { animation:none; opacity:1; transform:none; }
+}
+[data-catalog-version="3"] .catalog-video-caption::before { background:#fd5c57; }
